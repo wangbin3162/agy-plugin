@@ -25,6 +25,8 @@
       modContextOverviewDesc: '在右侧概览显示上下文分类、缓存复用和压缩次数。',
       modNavigator: '对话节点导航',
       modNavigatorDesc: '在对话左侧显示轮次短条，悬停预览提问与回答，点击跳转；会隐藏原生轮次条。',
+      modEffort: '思考强度滑块',
+      modEffortDesc: '在模型选择菜单底部显示推理档位滑块，拖动即可切换 Low / Medium / High 等档位。',
       modAuto: '自动重拉 CDP',
       modAutoDesc: '应用未带调试端口启动时，自动尝试重拉。',
       contextUnavailable: '当前 Node 无法读取会话库，上下文功能已停用。',
@@ -103,6 +105,8 @@
       modContextOverviewDesc: 'Shows context categories, cached input and compaction count in the right overview panel.',
       modNavigator: 'Conversation navigator',
       modNavigatorDesc: 'Shows turn bars on the left with hover previews and click-to-jump; hides the native turn rail.',
+      modEffort: 'Reasoning effort slider',
+      modEffortDesc: 'Adds a reasoning-level slider to the model menu; drag to switch Low / Medium / High.',
       modAuto: 'Auto relaunch with CDP',
       modAutoDesc: 'Relaunch the app with a debugging port when it was started without one.',
       contextUnavailable: 'This Node build cannot read the conversation database; context features are disabled.',
@@ -808,6 +812,7 @@
           note: state.hasSqlite ? '' : s.contextUnavailable
         }) +
         switchRow(s.modNavigator, s.modNavigatorDesc, 'navigator') +
+        switchRow(s.modEffort, s.modEffortDesc, 'effortSlider') +
         switchRow(s.modAuto, s.modAutoDesc, 'cdpAutoRelaunch') +
         '</div></section>' +
         '<section><div class="agy-s-section-head"><span class="agy-s-section-title">' +

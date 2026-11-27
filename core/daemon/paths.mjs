@@ -34,6 +34,7 @@ const EDITABLE_MODULE_KEYS = new Set([
   'contextUsage',
   'contextOverview',
   'navigator',
+  'effortSlider',
   'cdpAutoRelaunch'
 ]);
 const VALID_CHANNELS = new Set(['auto', 'stable', 'insiders']);
@@ -217,6 +218,7 @@ export function createBundleController({ safeMode = false, cliChannel = null, cl
       contextUsage: true,
       contextOverview: true,
       navigator: true,
+      effortSlider: true,
       cdpAutoRelaunch: true
     },
     contextLimit: 0,
@@ -261,6 +263,10 @@ export function createBundleController({ safeMode = false, cliChannel = null, cl
         stylePaths.some((filePath) => filePath.endsWith('20-context-overview.css')),
       navigator:
         rawModules.navigator !== false && fs.existsSync(path.join(RUNTIME_DIR, '80-turn-navigator.js')),
+      effortSlider:
+        rawModules.effortSlider !== false &&
+        fs.existsSync(path.join(RUNTIME_DIR, '71-effort-slider-vendor.js')) &&
+        fs.existsSync(path.join(RUNTIME_DIR, '72-effort-slider.js')),
       cdpAutoRelaunch: rawModules.cdpAutoRelaunch !== false
     };
     const manualContextLimit = Number(userCfg.contextLimit) > 0 ? Math.round(Number(userCfg.contextLimit)) : 0;

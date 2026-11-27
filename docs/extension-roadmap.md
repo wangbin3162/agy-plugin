@@ -1,13 +1,13 @@
 # 后续扩展路线
 
 > 对照工程：`../temp/antigravity-codex-theme` 1.4.2
-> 当前已完成：中文界面、上下文用量圆环、概览上下文面板（一期）、模型速率、插件设置页、字体设置、版本与更新、对话节点导航。
+> 当前已完成：中文界面、上下文用量圆环、概览上下文面板（一期）、模型速率、插件设置页、字体设置、版本与更新、对话节点导航、思考强度滑块。
 
 ## 结论
 
 - 参考工程还有 **8 组** 功能可以按现有架构平移。
-- 另有 **2 组** 需要新做，不能直接复制：主对话模型/思考强度控制、圆环样式与阈值配置。
-- “思考强度滑块”在参考工程里**不存在**。参考工程做的是设置页里的二级菜单：模型家族 → `Low / Medium / High / Extra High`，并且只用于**输入框下一句预测**的模型（`promptSuggestionModel`），不是主对话模型，也没有滑块。
+- 另有 **1 组** 需要新做：圆环样式与阈值配置。
+- 思考强度滑块已完整引入 MIT 上游 `LLYSH-HANNARI/antigravity-Codex-Claude-effort-slider`：读取原生模型选择器 React 状态，拖动时调用宿主模型 setter。
 
 ## 已移植
 
@@ -21,6 +21,7 @@
 | 字体设置 | 已移植 | 本机 SFNT 扫描，全局/分区 UI、对话、代码字体 |
 | 版本与更新 | 已移植 | GitHub 更新源、SHA-256 校验、备份、后台重启和手动热重载 |
 | 对话节点导航 | 已实现（自定义） | 左侧轮次短条、悬停预览、点击跳转；参考工程未实现 |
+| 思考强度滑块 | 已实现（完整引入 MIT 上游） | 模型菜单底部的双风格滑条；连续物理拖动、档位记忆、Orchestrator、右键设置；固定档位模型只读 |
 
 ## 可原样移植的 8 组
 
@@ -35,11 +36,10 @@
 | 7 | SSH 远程只读统计 | `ssh-remote.mjs`、`metrics_reader.py` | 远端 Python 3、免密 SSH | 高 | 高：安全边界与运维要求 |
 | 8 | 自定义 CSS / JS | `paths.mjs` 的 `customCss/customJs` | 无 | 低 | 中：用户脚本可执行任意页面代码 |
 
-## 需要新做的 2 组
+## 仍需新做的 1 组
 
 | # | 扩展 | 为什么不能直接平移 | 可行路径 |
 | --- | --- | --- | --- |
-| 9 | 主对话模型 / 思考强度控制 | 参考工程的 effort 菜单只服务输入预测，不控制主对话；也没有滑块 | 驱动 Antigravity 原生模型选择器的 React 状态或点击流程；需要版本适配 |
 | 10 | 圆环样式 / 阈值配置 | 参考工程的环形样式属于模型额度，不是上下文圆环 | 在设置页增加阈值与样式选项，复用 `65-context-ring.js` 的 SVG 渲染 |
 
 ## 建议顺序
@@ -62,7 +62,7 @@
 
 ## 关于“思考强度”
 
-- 参考工程的 `agy models` 输出里确实有 effort 维度（`Low / Medium / High / Extra High`）。
-- 设置页里的 `Thinking effort` 是二级菜单，不是滑块。
-- 它修改的是 `promptSuggestionModel`，仅影响输入预测，不影响你在主输入框里选择的对话模型。
-- 如果要做“主对话思考强度滑块”，需要直接操作 Antigravity 的原生模型选择器；这是新功能，建议单独立项并先做版本探测。
+- 原参考工程的 `Thinking effort` 只服务输入预测，不控制主对话。
+- 当前实现完整引入 MIT 项目 `LLYSH-HANNARI/antigravity-Codex-Claude-effort-slider` v1.5.1，许可证见 `core/THIRD_PARTY_NOTICES.md`。
+- 档位从模型选择器的 `effortIndex` / `modelOptions` 读取；提交优先走 `setModelConfigByLabelForConversation`，新版回退到 `setSelectedModel`。
+- 菜单结构或 React 状态变化时，滑块会退化为只读或不显示，不会猜测档位。

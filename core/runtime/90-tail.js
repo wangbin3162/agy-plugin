@@ -28,6 +28,10 @@
       window.__AGY_PLUGIN_CTX__.onCleanup(agNavDispose);
       agNavStart();
     }
+    if (MODULES.effortSlider && typeof agyEffortStart === 'function') {
+      window.__AGY_PLUGIN_CTX__.onCleanup(agyEffortDispose);
+      agyEffortStart();
+    }
     if (MODULES.i18n && document.body && typeof scanBodyFn === 'function') {
       scanBodyFn(document.body);
       if (window.__ag_i18n_observer && typeof I18N_OBS_OPTS !== 'undefined') {

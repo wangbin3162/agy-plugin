@@ -50,18 +50,20 @@ test('default user config enables both migrated features', () => {
   assert.equal(cfg.modules.contextUsage, true);
   assert.equal(cfg.modules.contextOverview, true);
   assert.equal(cfg.modules.navigator, true);
+  assert.equal(cfg.modules.effortSlider, true);
   assert.equal(cfg.contextLimit, 0);
 });
 
 test('install normalization keeps every module toggle', () => {
   const cfg = normalizeUserConfig({
-    modules: { i18n: false, contextUsage: true, contextOverview: false, navigator: false, theme: true }
+    modules: { i18n: false, contextUsage: true, contextOverview: false, navigator: false, effortSlider: false, theme: true }
   });
   assert.deepEqual(cfg.modules, {
     i18n: false,
     contextUsage: true,
     contextOverview: false,
     navigator: false,
+    effortSlider: false,
     cdpAutoRelaunch: true
   });
 });

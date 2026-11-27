@@ -6,6 +6,7 @@
     "contextUsage": true,
     "contextOverview": true,
     "navigator": true,
+    "effortSlider": true,
     "cdpAutoRelaunch": true
   },
   "contextLimit": 0,

@@ -1,0 +1,5 @@
+/* agy-plugin：隐藏上游滑块面板中不属于本插件的更新/卸载区块 */
+.ces-set [data-ces-section="update"],
+.ces-set [data-ces-section="danger"] {
+  display: none !important;
+}

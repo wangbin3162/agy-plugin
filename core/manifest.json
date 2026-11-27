@@ -24,8 +24,8 @@
       "bytes": 6676
     },
     "daemon/paths.mjs": {
-      "sha256": "7b25b6955477f1d658fb7b0fa5ac9a04d6f497e4f2e5658957bd089b3e3a909d",
-      "bytes": 13921
+      "sha256": "c93fd67fdbd1281803e6b6e0555725daec1e466b1f3aaccc19496f479972817c",
+      "bytes": 14179
     },
     "daemon/protobuf.mjs": {
       "sha256": "b2f993d1afb492b10f6fb3f7016bb392eaef0fe425b344c779c0b64fa444fbe6",
@@ -52,8 +52,8 @@
       "bytes": 12536
     },
     "installer/features.mjs": {
-      "sha256": "714e17ac7a11b306db3bb06ecc3d56a32682e54814daa68218e08d487e69efb8",
-      "bytes": 665
+      "sha256": "4e6d29585d8a0d5b0d2d5b36ab904e277800bab3f0f1077f7b86674c91dedc95",
+      "bytes": 785
     },
     "installer/manifest.mjs": {
       "sha256": "1bd01b93b95375c72feeb582b688c1c82c2af6253c9d5bb2eeca9ada96fafc40",
@@ -64,8 +64,8 @@
       "bytes": 8024
     },
     "runtime/00-head.js": {
-      "sha256": "52ff80b4b2b47d694dc0267ef6861b75d9b9ea6176a3170e15a20306fbc27bda",
-      "bytes": 11914
+      "sha256": "4150e93af40df65aa5672585dc717816384b499e3a442d85b737141f3d43872c",
+      "bytes": 12106
     },
     "runtime/60-i18n-engine.js": {
       "sha256": "290a97cd527e6cc23d0405746714bb4ed77ab20404e47946f396dd4ce8f15947",
@@ -79,17 +79,25 @@
       "sha256": "92d4f7712da4c2ee87dd815698abca71c3edeb52ce73125aefe34e1272181dc7",
       "bytes": 14999
     },
+    "runtime/71-effort-slider-vendor.js": {
+      "sha256": "0bea179e8a9952e73e727c9e88f71045001a5a2a6e35bc183bcc3e475dfa4880",
+      "bytes": 326224
+    },
+    "runtime/72-effort-slider.js": {
+      "sha256": "d2e7807ceaf34cdfd580f78c5c5a82d80620b4de39af21d60af2c298bb48671a",
+      "bytes": 2126
+    },
     "runtime/75-settings-ui.js": {
-      "sha256": "4a33a4e4e0403cbaaf95f807614ceeb921d2ce8cb5646eef242d695dafd15094",
-      "bytes": 46724
+      "sha256": "6abba10df772df13ad49c1c2d3a651f2631eb7bca19557c7a78730526201666d",
+      "bytes": 47112
     },
     "runtime/80-turn-navigator.js": {
       "sha256": "9476ae64e71c77eff1eb77bc14ce41790ddeb2b571ea2764b07d1ab29cff3edd",
       "bytes": 16239
     },
     "runtime/90-tail.js": {
-      "sha256": "2078be23319cdf991953f580cc6b14ab7bf1851689e6066678fee7cac978da24",
-      "bytes": 1869
+      "sha256": "db61712d065828bf84ab2c63bba1b5d1fe8be662030a5d14ed134c26904a9f9f",
+      "bytes": 2032
     },
     "shared.mjs": {
       "sha256": "6db6d5a05480e85d4d75b7bc8461f7ca186f7330429bea47c6fb15399dccbfde",
@@ -110,6 +118,14 @@
     "styles/20-turn-nav.css": {
       "sha256": "0eaf124f32764d7919701df56ab300872d84a0e5c66a1e01f46bb5b92ae66236",
       "bytes": 2741
+    },
+    "styles/30-effort-slider.css": {
+      "sha256": "5cf17e5d91709655b610283ef8f09a0c8708afce8acf506c4779300a543a60d3",
+      "bytes": 194
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "sha256": "8244b7ddb6e53eb23ec8c16fb84d879b59127096acc51882ea28010d96a95d30",
+      "bytes": 1357
     }
   }
 }

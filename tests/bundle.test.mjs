@@ -14,9 +14,10 @@ test('bundle controller assembles i18n dict, context CSS and runtime', () => {
   assert.equal(activeConfig.modules.i18n, true);
   assert.equal(activeConfig.modules.contextUsage, true);
   assert.equal(activeConfig.modules.contextOverview, true);
+  assert.equal(activeConfig.modules.effortSlider, true);
   assert.equal(activeConfig.fallbackContextLimit, 512000);
   assert.ok(cachedPatchVersion.startsWith('0.1.0-'));
-  assert.ok(cachedInjectScript.length > 50000);
+  assert.ok(cachedInjectScript.length > 300000);
   assert.equal(cachedInjectScript.includes('__AG_BOOT_PAYLOAD__'), false);
   assert.match(cachedInjectScript, /ag-context-ring/);
   assert.match(cachedInjectScript, /agy-ctxov/);
@@ -24,6 +25,10 @@ test('bundle controller assembles i18n dict, context CSS and runtime', () => {
   assert.match(cachedInjectScript, /agy-speed-badge/);
   assert.match(cachedInjectScript, /__agy_apply_user_fonts/);
   assert.match(cachedInjectScript, /__agy_turn_nav_helpers/);
+  assert.match(cachedInjectScript, /AntigravityCodexEffortSlider/);
+  assert.match(cachedInjectScript, /installCodexEffortSlider/);
+  assert.match(cachedInjectScript, /ces-ag-effort-row/);
+  assert.match(cachedInjectScript, /__agyEffortSliderDisableAutoBoot/);
   assert.match(cachedInjectScript, /版本与更新/);
   assert.match(cachedInjectScript, /scanAndTranslate/);
   assert.ok(cachedInjectScript.includes('.ag-context-ring'));
@@ -35,6 +40,8 @@ test('runtime order keeps head, i18n, ring and tail deterministic', () => {
     '60-i18n-engine.js',
     '65-context-ring.js',
     '70-context-overview.js',
+    '71-effort-slider-vendor.js',
+    '72-effort-slider.js',
     '75-settings-ui.js',
     '80-turn-navigator.js',
     '90-tail.js'
@@ -43,9 +50,10 @@ test('runtime order keeps head, i18n, ring and tail deterministic', () => {
     '00-context-ring.css',
     '10-settings-ui.css',
     '20-context-overview.css',
-    '20-turn-nav.css'
+    '20-turn-nav.css',
+    '30-effort-slider.css'
   ]);
-  assert.deepEqual([...BUNDLED_FEATURES], ['i18n', 'contextUsage', 'contextOverview']);
+  assert.deepEqual([...BUNDLED_FEATURES], ['i18n', 'contextUsage', 'contextOverview', 'effortSlider']);
 });
 
 test('context module is disabled when node:sqlite is unavailable', () => {

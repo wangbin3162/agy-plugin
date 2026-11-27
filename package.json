@@ -1,7 +1,7 @@
 {
   "name": "agy-plugin",
   "version": "0.1.0",
-  "description": "非官方 macOS 插件：通过 CDP 为 Google Antigravity 注入中文界面与输入框上下文用量圆环。",
+  "description": "非官方 macOS 插件：通过 CDP 为 Google Antigravity 注入中文界面、上下文用量圆环与思考强度滑块。",
   "type": "module",
   "license": "MIT",
   "engines": {
