@@ -1,0 +1,26 @@
+{
+  "name": "agy-plugin",
+  "version": "0.1.0",
+  "description": "非官方 macOS 插件：通过 CDP 为 Google Antigravity 注入中文界面与输入框上下文用量圆环。",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.mjs",
+    "manifest": "node install.mjs build-manifest",
+    "install": "node install.mjs install",
+    "uninstall": "node install.mjs uninstall",
+    "doctor": "node install.mjs doctor",
+    "verify": "node install.mjs verify",
+    "relaunch": "node install.mjs relaunch"
+  },
+  "keywords": [
+    "antigravity",
+    "agy-plugin",
+    "i18n",
+    "cdp"
+  ]
+}

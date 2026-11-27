@@ -1,0 +1,578 @@
+/* agy-plugin：Antigravity 原生 Settings 内的插件配置页 */
+#agy-settings-nav-wrap,
+#agy-settings-pane {
+  --agy-s-bg: var(--background, #ffffff);
+  --agy-s-hover: var(--muted, rgba(0, 0, 0, 0.045));
+  --agy-s-selected: var(--sidebar-secondary, rgba(0, 0, 0, 0.06));
+  --agy-s-card: var(--card, var(--background, transparent));
+  --agy-s-surface: var(--muted, rgba(0, 0, 0, 0.038));
+  --agy-s-border: var(--card-border, var(--border, rgba(0, 0, 0, 0.08)));
+  --agy-s-hairline: var(--border, rgba(0, 0, 0, 0.06));
+  --agy-s-fg: var(--foreground, #0a0a0c);
+  --agy-s-fg-2: var(--secondary-foreground, #3f3f46);
+  --agy-s-fg-3: var(--muted-foreground, #71717a);
+  --agy-s-primary: var(--primary, #2f75c3);
+  --agy-s-focus: var(--primary, #2f75c3);
+  --agy-s-switch-off: rgba(128, 128, 128, 0.3);
+  --agy-s-err: var(--error, #dc2626);
+  --agy-s-seg-bg: var(--secondary, rgba(0, 0, 0, 0.06));
+  --agy-s-seg-active: var(--card, var(--background, #ffffff));
+  --agy-s-seg-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --agy-s-font: var(--font-sans, Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", system-ui, sans-serif);
+  --agy-s-mono: var(--font-mono, "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
+}
+
+:is(html.dark body, body.dark, body.theme-dark, body[data-agy-theme].dark) :is(#agy-settings-nav-wrap, #agy-settings-pane) {
+  --agy-s-switch-off: rgba(255, 255, 255, 0.22);
+  --agy-s-seg-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+#agy-settings-nav-divider {
+  margin: 8px 16px 6px 16px;
+  border-top: 1px solid var(--sidebar-border, var(--border, rgba(0, 0, 0, 0.06)));
+}
+
+#agy-settings-nav-wrap {
+  margin: 0 8px;
+}
+
+#agy-settings-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--agy-s-fg) !important;
+  font-family: var(--agy-s-font) !important;
+  font-size: 14px !important;
+  line-height: 20px !important;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+#agy-settings-nav-btn:hover {
+  background-color: var(--agy-s-hover) !important;
+}
+
+#agy-settings-nav-btn:focus-visible {
+  outline: 2px solid var(--agy-s-focus);
+  outline-offset: -2px;
+}
+
+#agy-settings-nav-btn .agy-s-nav-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+#agy-settings-nav-btn .agy-s-nav-ver {
+  flex-shrink: 0;
+  font-family: var(--agy-s-mono) !important;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px !important;
+  color: var(--agy-s-fg-3) !important;
+}
+
+[data-agy-plugin-settings-open="1"] #agy-settings-nav-btn {
+  background-color: var(--agy-s-selected) !important;
+  font-weight: 500 !important;
+}
+
+[data-agy-plugin-settings-open="1"] [data-testid="settings-sidebar"] button:not(#agy-settings-nav-btn):not(:hover) {
+  background-color: transparent !important;
+  font-weight: 400 !important;
+}
+
+[data-agy-plugin-settings-open="1"] [data-agy-settings-right-pane="1"] > :not(#agy-settings-pane):not(button):not([data-testid*="close"]) {
+  display: none !important;
+}
+
+#agy-settings-pane {
+  display: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: 36px 24px 48px 24px;
+  background-color: transparent;
+  color: var(--agy-s-fg);
+  font-family: var(--agy-s-font) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-agy-plugin-settings-open="1"] #agy-settings-pane {
+  display: block;
+}
+
+#agy-settings-pane * {
+  box-sizing: border-box;
+}
+
+#agy-settings-pane .agy-s-header,
+#agy-settings-pane .agy-s-sections {
+  width: 100%;
+  max-width: 624px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#agy-settings-pane .agy-s-header {
+  margin-bottom: 28px;
+}
+
+#agy-settings-pane .agy-s-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#agy-settings-pane .agy-s-title-left {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+#agy-settings-pane .agy-s-title {
+  margin: 0 !important;
+  font-size: 18px !important;
+  line-height: 26px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--agy-s-fg) !important;
+}
+
+#agy-settings-pane .agy-s-ver {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background-color: var(--agy-s-surface);
+  color: var(--agy-s-fg-3) !important;
+  font-family: var(--agy-s-mono) !important;
+  font-size: 11px !important;
+  line-height: 17px !important;
+}
+
+#agy-settings-pane .agy-s-badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background-color: var(--agy-s-surface);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: var(--agy-s-ok, #10b981) !important;
+  font-size: 11px !important;
+  line-height: 17px !important;
+}
+
+#agy-settings-pane .agy-s-badge[data-tone="saving"] {
+  border-color: var(--agy-s-border);
+  color: var(--agy-s-fg-3) !important;
+}
+
+#agy-settings-pane .agy-s-badge[data-tone="error"] {
+  border-color: rgba(220, 38, 38, 0.35);
+  color: var(--agy-s-err) !important;
+}
+
+#agy-settings-pane .agy-s-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--agy-s-fg-3) !important;
+  cursor: pointer;
+}
+
+#agy-settings-pane .agy-s-icon-btn:hover {
+  background-color: var(--agy-s-hover) !important;
+  color: var(--agy-s-fg) !important;
+}
+
+#agy-settings-pane .agy-s-icon-btn:focus-visible {
+  outline: 2px solid var(--agy-s-focus);
+  outline-offset: 2px;
+}
+
+#agy-settings-pane .agy-s-subtitle {
+  margin: 10px 0 0 0 !important;
+  font-size: 12px !important;
+  line-height: 18px !important;
+  color: var(--agy-s-fg-3) !important;
+}
+
+#agy-settings-pane .agy-s-error {
+  margin: 8px 0 0 0 !important;
+  font-size: 12px !important;
+  line-height: 18px !important;
+  color: var(--agy-s-err) !important;
+}
+
+#agy-settings-pane .agy-s-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+#agy-settings-pane .agy-s-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+#agy-settings-pane .agy-s-section-title {
+  font-size: 13px !important;
+  line-height: 18px !important;
+  font-weight: 600 !important;
+  color: var(--agy-s-fg) !important;
+}
+
+#agy-settings-pane .agy-s-card {
+  border-radius: 12px;
+  background-color: var(--agy-s-card);
+  border: 1px solid var(--agy-s-border);
+}
+
+#agy-settings-pane .agy-s-row {
+  padding: 12px 16px;
+}
+
+#agy-settings-pane .agy-s-row + .agy-s-row {
+  border-top: 1px solid var(--agy-s-hairline);
+}
+
+#agy-settings-pane .agy-s-row-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+#agy-settings-pane .agy-s-row-info {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+#agy-settings-pane .agy-s-row-label {
+  display: block;
+  font-size: 13px !important;
+  line-height: 19px !important;
+  font-weight: 500 !important;
+  color: var(--agy-s-fg) !important;
+}
+
+label.agy-s-row-label {
+  cursor: pointer;
+}
+
+#agy-settings-pane .agy-s-row-desc {
+  margin-top: 2px;
+  font-size: 12px !important;
+  line-height: 17px !important;
+  color: var(--agy-s-fg-3) !important;
+}
+
+#agy-settings-pane .agy-s-row-note {
+  color: var(--agy-s-err) !important;
+}
+
+#agy-settings-pane .agy-s-row-value {
+  min-width: 0;
+  max-width: 62%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--agy-s-fg-2) !important;
+  font-size: 12px !important;
+  line-height: 18px !important;
+}
+
+#agy-settings-pane .agy-s-mono {
+  font-family: var(--agy-s-mono) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+#agy-settings-pane .agy-s-row-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+#agy-settings-pane input.agy-s-switch {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  width: 36px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--agy-s-switch-off) !important;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+#agy-settings-pane input.agy-s-switch::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  transform: translateX(0);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#agy-settings-pane input.agy-s-switch:checked {
+  background-color: var(--agy-s-primary) !important;
+}
+
+#agy-settings-pane input.agy-s-switch:checked::before {
+  transform: translateX(16px);
+}
+
+#agy-settings-pane input.agy-s-switch:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+#agy-settings-pane input.agy-s-switch:focus-visible {
+  outline: 2px solid var(--agy-s-focus);
+  outline-offset: 3px;
+}
+
+#agy-settings-pane .agy-s-seg {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 2px;
+  border-radius: 8px;
+  background-color: var(--agy-s-seg-bg);
+}
+
+#agy-settings-pane .agy-s-seg-btn {
+  padding: 4px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--agy-s-fg-3) !important;
+  font-family: var(--agy-s-font) !important;
+  font-size: 12px !important;
+  line-height: 16px !important;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+#agy-settings-pane .agy-s-seg-btn[aria-pressed="true"] {
+  background-color: var(--agy-s-seg-active) !important;
+  color: var(--agy-s-fg) !important;
+  box-shadow: var(--agy-s-seg-shadow);
+}
+
+#agy-settings-pane .agy-s-seg-btn:focus-visible {
+  outline: 2px solid var(--agy-s-focus);
+  outline-offset: 1px;
+}
+
+#agy-settings-pane .agy-s-num-wrap {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+}
+
+#agy-settings-pane .agy-s-num {
+  width: 104px;
+  padding: 4px 8px;
+  border: 1px solid var(--agy-s-border);
+  border-radius: 7px;
+  background-color: var(--agy-s-bg) !important;
+  color: var(--agy-s-fg) !important;
+  font-family: var(--agy-s-mono) !important;
+  font-size: 12px !important;
+  line-height: 18px !important;
+  text-align: right;
+  outline: none;
+}
+
+#agy-settings-pane .agy-s-num:focus {
+  border-color: var(--agy-s-focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--agy-s-focus) 18%, transparent);
+}
+
+#agy-settings-pane .agy-s-num[data-invalid="1"] {
+  border-color: var(--agy-s-err);
+}
+
+#agy-settings-pane .agy-s-num-unit {
+  color: var(--agy-s-fg-3) !important;
+  font-family: var(--agy-s-mono) !important;
+  font-size: 11px !important;
+}
+
+#agy-settings-pane .agy-s-select {
+  width: 190px;
+  max-width: 55%;
+  padding: 4px 8px;
+  border: 1px solid var(--agy-s-border);
+  border-radius: 7px;
+  background-color: var(--agy-s-bg) !important;
+  color: var(--agy-s-fg) !important;
+  font-family: var(--agy-s-font) !important;
+  font-size: 12px !important;
+  line-height: 18px !important;
+  outline: none;
+}
+
+#agy-settings-pane .agy-s-select:focus {
+  border-color: var(--agy-s-focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--agy-s-focus) 18%, transparent);
+}
+
+#agy-settings-pane .agy-s-font-note {
+  color: var(--agy-s-fg-3) !important;
+  font-size: 11px !important;
+  line-height: 16px !important;
+}
+
+#agy-settings-pane .agy-s-font-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+#agy-settings-pane .agy-s-link-btn {
+  padding: 2px 0;
+  border: none;
+  background: transparent;
+  color: var(--agy-s-fg-3) !important;
+  font-family: var(--agy-s-font) !important;
+  font-size: 12px !important;
+  line-height: 17px !important;
+  cursor: pointer;
+}
+
+#agy-settings-pane .agy-s-link-btn:hover {
+  color: var(--agy-s-fg) !important;
+}
+
+#agy-settings-pane .agy-s-text {
+  width: 190px;
+  max-width: 55%;
+  padding: 4px 8px;
+  border: 1px solid var(--agy-s-border);
+  border-radius: 7px;
+  background-color: var(--agy-s-bg) !important;
+  color: var(--agy-s-fg) !important;
+  font-family: var(--agy-s-mono) !important;
+  font-size: 12px !important;
+  line-height: 18px !important;
+  outline: none;
+}
+
+#agy-settings-pane .agy-s-text:focus {
+  border-color: var(--agy-s-focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--agy-s-focus) 18%, transparent);
+}
+
+#agy-settings-pane .agy-s-update-status {
+  max-width: 58%;
+  color: var(--agy-s-fg-3) !important;
+  font-size: 12px !important;
+  line-height: 18px !important;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+#agy-settings-pane .agy-s-update-status[data-tone="ok"] {
+  color: var(--agy-s-ok, #10b981) !important;
+}
+
+#agy-settings-pane .agy-s-update-status[data-tone="warn"] {
+  color: var(--agy-s-warn, #d97706) !important;
+}
+
+#agy-settings-pane .agy-s-update-status[data-tone="error"] {
+  color: var(--agy-s-err) !important;
+}
+
+#agy-settings-pane .agy-s-update-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+#agy-settings-pane .agy-s-btn {
+  padding: 4px 12px;
+  border: 1px solid var(--agy-s-border);
+  border-radius: 999px;
+  background-color: var(--agy-s-surface) !important;
+  color: var(--agy-s-fg) !important;
+  font-family: var(--agy-s-font) !important;
+  font-size: 12px !important;
+  line-height: 17px !important;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+#agy-settings-pane .agy-s-btn:hover:not(:disabled) {
+  background-color: var(--agy-s-selected) !important;
+}
+
+#agy-settings-pane .agy-s-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+#agy-settings-pane .agy-s-btn:focus-visible,
+#agy-settings-pane .agy-s-link-btn:focus-visible,
+#agy-settings-pane .agy-s-text:focus-visible {
+  outline: 2px solid var(--agy-s-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  #agy-settings-pane {
+    padding: 28px 18px 40px 18px;
+  }
+  #agy-settings-pane .agy-s-row-main {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  #agy-settings-pane .agy-s-row-value {
+    max-width: 100%;
+  }
+  #agy-settings-pane .agy-s-select {
+    width: 100%;
+    max-width: 100%;
+  }
+  #agy-settings-pane .agy-s-text,
+  #agy-settings-pane .agy-s-update-status {
+    width: 100%;
+    max-width: 100%;
+    text-align: left;
+  }
+}

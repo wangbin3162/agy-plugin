@@ -1,0 +1,115 @@
+{
+  "name": "agy-plugin",
+  "version": "0.1.0",
+  "minNodeVersion": "22.13.0",
+  "files": {
+    "daemon.mjs": {
+      "sha256": "b39b5cd940beb60d4c8731f5de6bce410ddd79d7d6c5bb66e86b3f82db7c8772",
+      "bytes": 3639
+    },
+    "daemon/cdp-bridge.mjs": {
+      "sha256": "f759cd8ac1263cae409e7ad04cebd89fcf0d8c9c7846b100e6d5d52c04346d87",
+      "bytes": 32293
+    },
+    "daemon/cdp-relaunch.mjs": {
+      "sha256": "46a2c6ccac7ccf4cb228299028928c7f04e3b84c0b7be39423aebadc397647dc",
+      "bytes": 9519
+    },
+    "daemon/context-metrics.mjs": {
+      "sha256": "5184c78660e75e5d1125a406a32ca3885499e589e4d7c37e9e2f3f52df9fe482",
+      "bytes": 9795
+    },
+    "daemon/fonts.mjs": {
+      "sha256": "c95822a85bd89c0cae1bf6c5a36697a20982483bdc51a2675d60bfb356ff129a",
+      "bytes": 6676
+    },
+    "daemon/paths.mjs": {
+      "sha256": "7b25b6955477f1d658fb7b0fa5ac9a04d6f497e4f2e5658957bd089b3e3a909d",
+      "bytes": 13921
+    },
+    "daemon/protobuf.mjs": {
+      "sha256": "b2f993d1afb492b10f6fb3f7016bb392eaef0fe425b344c779c0b64fa444fbe6",
+      "bytes": 10059
+    },
+    "daemon/updater.mjs": {
+      "sha256": "719d12a47ddd48caeb630a6901eca53e8e350b958bf99776fe7cb27c699ba6f2",
+      "bytes": 12998
+    },
+    "i18n.json": {
+      "sha256": "4b17e6033b083a9894401412c8238ded18fe608a1363b10e5e379e70bdaa4ef5",
+      "bytes": 123270
+    },
+    "identity.mjs": {
+      "sha256": "c9216ac47b1fb2d03683c655c8418dd117810e7b3c491b6576c7bbf5f3782dde",
+      "bytes": 1171
+    },
+    "installer/cdp-launch.mjs": {
+      "sha256": "e26a90e641c37f99963e9ec23b280685f6fbae9f9b9af91d7bd672ade1cec220",
+      "bytes": 8376
+    },
+    "installer/env.mjs": {
+      "sha256": "fccc69d0c840b21ce071a41071714c7d67d3b551f3c9e5711a6f5374a54a8dab",
+      "bytes": 12536
+    },
+    "installer/features.mjs": {
+      "sha256": "714e17ac7a11b306db3bb06ecc3d56a32682e54814daa68218e08d487e69efb8",
+      "bytes": 665
+    },
+    "installer/manifest.mjs": {
+      "sha256": "1bd01b93b95375c72feeb582b688c1c82c2af6253c9d5bb2eeca9ada96fafc40",
+      "bytes": 3446
+    },
+    "installer/service.mjs": {
+      "sha256": "7f94893b90d0026ffa667acd7872c0c311c986bc14b0a55f1e9b06340e278cb5",
+      "bytes": 8024
+    },
+    "runtime/00-head.js": {
+      "sha256": "52ff80b4b2b47d694dc0267ef6861b75d9b9ea6176a3170e15a20306fbc27bda",
+      "bytes": 11914
+    },
+    "runtime/60-i18n-engine.js": {
+      "sha256": "290a97cd527e6cc23d0405746714bb4ed77ab20404e47946f396dd4ce8f15947",
+      "bytes": 49702
+    },
+    "runtime/65-context-ring.js": {
+      "sha256": "3b92a98a26ceab34bc99db04dd6c4bcc6786aaf1339ada9328fee1d2645706fc",
+      "bytes": 21435
+    },
+    "runtime/70-context-overview.js": {
+      "sha256": "92d4f7712da4c2ee87dd815698abca71c3edeb52ce73125aefe34e1272181dc7",
+      "bytes": 14999
+    },
+    "runtime/75-settings-ui.js": {
+      "sha256": "4a33a4e4e0403cbaaf95f807614ceeb921d2ce8cb5646eef242d695dafd15094",
+      "bytes": 46724
+    },
+    "runtime/80-turn-navigator.js": {
+      "sha256": "9476ae64e71c77eff1eb77bc14ce41790ddeb2b571ea2764b07d1ab29cff3edd",
+      "bytes": 16239
+    },
+    "runtime/90-tail.js": {
+      "sha256": "2078be23319cdf991953f580cc6b14ab7bf1851689e6066678fee7cac978da24",
+      "bytes": 1869
+    },
+    "shared.mjs": {
+      "sha256": "6db6d5a05480e85d4d75b7bc8461f7ca186f7330429bea47c6fb15399dccbfde",
+      "bytes": 12344
+    },
+    "styles/00-context-ring.css": {
+      "sha256": "53a10bf13ffd5952b39848550360db195837bf76d1529bd4ed10436d7137751b",
+      "bytes": 2690
+    },
+    "styles/10-settings-ui.css": {
+      "sha256": "60d262122e413661ef64d93ea989c91ca21a1b23d011c97133bfafe159c35565",
+      "bytes": 14266
+    },
+    "styles/20-context-overview.css": {
+      "sha256": "378c3ac5ac54d2120828d82aa85812d6b5537fa229abff9239c759bd724bc157",
+      "bytes": 5517
+    },
+    "styles/20-turn-nav.css": {
+      "sha256": "0eaf124f32764d7919701df56ab300872d84a0e5c66a1e01f46bb5b92ae66236",
+      "bytes": 2741
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "enabled": true,
+  "channel": "auto",
+  "modules": {
+    "i18n": true,
+    "contextUsage": true,
+    "contextOverview": true,
+    "navigator": true,
+    "cdpAutoRelaunch": true
+  },
+  "contextLimit": 0,
+  "fallbackContextLimit": 512000,
+  "fonts": {
+    "mode": "global",
+    "global": "",
+    "ui": "",
+    "chat": "",
+    "code": ""
+  },
+  "updateRepo": ""
+}

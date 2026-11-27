@@ -1,0 +1,115 @@
+/* agy-plugin：输入框上下文用量圆环 */
+.agy-speed-badge {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 4px;
+  color: var(--vscode-descriptionForeground, rgba(204, 204, 204, 0.72));
+  font-family: var(--font-mono, "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 10px;
+  line-height: 15px;
+  white-space: nowrap;
+  cursor: default;
+  outline: none;
+  user-select: none;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.agy-speed-badge:hover,
+.agy-speed-badge:focus-visible {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  color: var(--vscode-foreground, #cccccc);
+}
+
+.ag-context-ring {
+  --ag-ctx-color: var(--vscode-foreground, #cccccc);
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  margin: 0 5px;
+  border-radius: 50%;
+  color: var(--ag-ctx-color);
+  cursor: default;
+  outline: none;
+  transition: background-color 120ms ease;
+}
+
+.ag-context-ring:hover,
+.ag-context-ring:focus-visible {
+  background: color-mix(in srgb, var(--ag-ctx-color) 12%, transparent);
+}
+
+.ag-context-ring[data-level="warn"] {
+  --ag-ctx-color: #d9a441;
+}
+
+.ag-context-ring[data-level="crit"] {
+  --ag-ctx-color: #e05a4f;
+}
+
+.ag-ctx-ring-svg {
+  display: block;
+  transform: rotate(-90deg);
+}
+
+.ag-ctx-ring-track {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.22;
+  stroke-width: 2.2;
+}
+
+.ag-ctx-ring-arc {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 320ms ease;
+}
+
+#ag-context-ring-tooltip,
+#agy-speed-tooltip {
+  position: fixed;
+  z-index: 2147483000;
+  display: none;
+  min-width: 128px;
+  padding: 7px 9px;
+  border: 1px solid var(--vscode-editorHoverWidget-border, rgba(128, 128, 128, 0.35));
+  border-radius: 6px;
+  background: var(--vscode-editorHoverWidget-background, #252526);
+  color: var(--vscode-editorHoverWidget-foreground, #f0f0f0);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  font-size: 12px;
+  line-height: 1.45;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+}
+
+#ag-context-ring-tooltip[data-visible="1"],
+#agy-speed-tooltip[data-visible="1"] {
+  display: block;
+}
+
+.ag-ctx-tt-pct {
+  font-weight: 600;
+}
+
+.agy-speed-tt-main {
+  font-family: var(--font-mono, "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-weight: 600;
+}
+
+.ag-ctx-tt-detail {
+  color: var(--vscode-descriptionForeground, rgba(240, 240, 240, 0.72));
+}
+
+.ag-ctx-tt-model {
+  margin-top: 2px;
+  color: var(--vscode-descriptionForeground, rgba(240, 240, 240, 0.58));
+  font-size: 11px;
+}
