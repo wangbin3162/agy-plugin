@@ -20,13 +20,13 @@
       window.__AGY_PLUGIN_CTX__.onCleanup(agCtxDispose);
       agCtxStart();
     }
-    if (MODULES.contextOverview && typeof agCtxOvStart === 'function') {
-      window.__AGY_PLUGIN_CTX__.onCleanup(agCtxOvDispose);
-      agCtxOvStart();
-    }
     if (MODULES.navigator && typeof agNavStart === 'function') {
       window.__AGY_PLUGIN_CTX__.onCleanup(agNavDispose);
       agNavStart();
+    }
+    if (MODULES.pixelPets && typeof agyPixelPetsStart === 'function') {
+      window.__AGY_PLUGIN_CTX__.onCleanup(agyPixelPetsDispose);
+      agyPixelPetsStart();
     }
     if (MODULES.effortSlider && typeof agyEffortStart === 'function') {
       window.__AGY_PLUGIN_CTX__.onCleanup(agyEffortDispose);

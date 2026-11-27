@@ -1,15 +1,84 @@
-/* agy-plugin：输入框上下文用量圆环 */
+/* agy-plugin：输入框上下文圆环、速度徽标与悬停明细 */
+.ag-context-ring {
+  --ag-ctx-progress: var(
+    --primary,
+    var(--color-primary, var(--vscode-focusBorder, var(--vscode-textLink-foreground, #d97757)))
+  );
+  --ag-ctx-label: var(--vscode-descriptionForeground, rgba(204, 204, 204, 0.78));
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+  height: 16px;
+  margin: 0 4px;
+  padding: 0 1px;
+  border-radius: 3px;
+  color: var(--ag-ctx-label);
+  cursor: default;
+  outline: none;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.ag-context-ring:hover,
+.ag-context-ring:focus-visible {
+  background: color-mix(in srgb, var(--ag-ctx-progress) 14%, transparent);
+  color: var(--vscode-foreground, #cccccc);
+}
+
+.ag-context-ring[data-level="warn"] {
+  --ag-ctx-progress: var(--vscode-charts-yellow, #d9a441);
+  --ag-ctx-label: var(--vscode-charts-yellow, #d9a441);
+}
+
+.ag-context-ring[data-level="crit"] {
+  --ag-ctx-progress: var(--vscode-errorForeground, #e05a4f);
+  --ag-ctx-label: var(--vscode-errorForeground, #e05a4f);
+}
+
+.ag-ctx-ring-svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  transform: rotate(-90deg);
+}
+
+.ag-ctx-ring-track {
+  fill: none;
+  stroke: var(--ag-ctx-label);
+  stroke-opacity: 0.2;
+  stroke-width: 2;
+}
+
+.ag-ctx-ring-arc {
+  fill: none;
+  stroke: var(--ag-ctx-progress);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 320ms ease;
+}
+
+.ag-context-pct {
+  color: inherit;
+  font-family: var(--font-mono, "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  line-height: 16px;
+  opacity: 0.9;
+  white-space: nowrap;
+}
+
 .agy-speed-badge {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
-  height: 15px;
+  gap: 3px;
+  height: 16px;
   padding: 0 4px;
   border-radius: 4px;
   color: var(--vscode-descriptionForeground, rgba(204, 204, 204, 0.72));
   font-family: var(--font-mono, "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 10px;
-  line-height: 15px;
+  line-height: 16px;
   white-space: nowrap;
   cursor: default;
   outline: none;
@@ -17,59 +86,28 @@
   transition: background-color 120ms ease, color 120ms ease;
 }
 
+.agy-speed-badge::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.1 11.5a5.4 5.4 0 1 1 9.8 0' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M8 9.1l2.5-2.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='9.1' r='1.1' fill='black'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.1 11.5a5.4 5.4 0 1 1 9.8 0' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M8 9.1l2.5-2.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='9.1' r='1.1' fill='black'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0.9;
+}
+
 .agy-speed-badge:hover,
 .agy-speed-badge:focus-visible {
   background: color-mix(in srgb, currentColor 12%, transparent);
-  color: var(--vscode-foreground, #cccccc);
 }
 
-.ag-context-ring {
-  --ag-ctx-color: var(--vscode-foreground, #cccccc);
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  width: 15px;
-  height: 15px;
-  margin: 0 5px;
-  border-radius: 50%;
-  color: var(--ag-ctx-color);
-  cursor: default;
-  outline: none;
-  transition: background-color 120ms ease;
+.agy-speed-badge[data-level="fast"] {
+  color: var(--vscode-charts-green, #3fb950);
 }
 
-.ag-context-ring:hover,
-.ag-context-ring:focus-visible {
-  background: color-mix(in srgb, var(--ag-ctx-color) 12%, transparent);
-}
-
-.ag-context-ring[data-level="warn"] {
-  --ag-ctx-color: #d9a441;
-}
-
-.ag-context-ring[data-level="crit"] {
-  --ag-ctx-color: #e05a4f;
-}
-
-.ag-ctx-ring-svg {
-  display: block;
-  transform: rotate(-90deg);
-}
-
-.ag-ctx-ring-track {
-  fill: none;
-  stroke: currentColor;
-  stroke-opacity: 0.22;
-  stroke-width: 2.2;
-}
-
-.ag-ctx-ring-arc {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  transition: stroke-dashoffset 320ms ease;
+.agy-speed-badge[data-level="slow"] {
+  color: var(--vscode-charts-yellow, #d9a441);
 }
 
 #ag-context-ring-tooltip,
@@ -77,22 +115,39 @@
   position: fixed;
   z-index: 2147483000;
   display: none;
+  box-sizing: border-box;
   min-width: 128px;
-  padding: 7px 9px;
+  padding: 8px 10px;
   border: 1px solid var(--vscode-editorHoverWidget-border, rgba(128, 128, 128, 0.35));
-  border-radius: 6px;
+  border-radius: 7px;
   background: var(--vscode-editorHoverWidget-background, #252526);
   color: var(--vscode-editorHoverWidget-foreground, #f0f0f0);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
   font-size: 12px;
   line-height: 1.45;
   pointer-events: none;
   transform: translate(-50%, -100%);
 }
 
+#ag-context-ring-tooltip[data-placement="bottom"] {
+  transform: translate(-50%, 0);
+}
+
 #ag-context-ring-tooltip[data-visible="1"],
 #agy-speed-tooltip[data-visible="1"] {
   display: block;
+}
+
+#ag-context-ring-tooltip.ag-ctx-detail-card {
+  width: 320px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
+  padding: 10px 11px;
+  border-radius: 8px;
+}
+
+#agy-speed-tooltip {
+  min-width: 190px;
 }
 
 .ag-ctx-tt-pct {

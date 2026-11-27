@@ -1,4 +1,4 @@
-/* agy-plugin：右侧概览中的上下文明细 */
+/* agy-plugin：上下文圆环悬停明细 */
 .agy-ctxov {
   --agy-ctxov-messages: #2f6fed;
   --agy-ctxov-prompt: #f57c00;
@@ -12,10 +12,7 @@
   --agy-ctxov-free: rgba(128, 128, 128, 0.18);
   display: block;
   min-width: 0;
-  margin: 8px 0 4px;
-  padding-top: 8px;
-  border-top: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.22));
-  color: var(--vscode-foreground, #cccccc);
+  color: inherit;
   font-size: 12px;
   line-height: 1.45;
 }
@@ -32,18 +29,7 @@
   color: inherit;
   font: inherit;
   text-align: left;
-  cursor: pointer;
-}
-
-.agy-ctxov-head:hover .agy-ctxov-title,
-.agy-ctxov-head:focus-visible .agy-ctxov-title {
-  color: var(--vscode-foreground, #ffffff);
-}
-
-.agy-ctxov-head:focus-visible {
-  outline: 1px solid var(--vscode-focusBorder, rgba(90, 150, 255, 0.85));
-  outline-offset: 2px;
-  border-radius: 3px;
+  cursor: default;
 }
 
 .agy-ctxov-title {
@@ -66,23 +52,9 @@
   line-height: 1.35;
 }
 
-.agy-ctxov-chev {
-  flex: 0 0 auto;
-  color: var(--vscode-descriptionForeground, rgba(204, 204, 204, 0.72));
-  transition: transform 120ms ease;
-}
-
-.agy-ctxov[data-open="0"] .agy-ctxov-chev {
-  transform: rotate(-90deg);
-}
-
 .agy-ctxov-body {
   display: block;
   margin-top: 8px;
-}
-
-.agy-ctxov[data-open="0"] .agy-ctxov-body {
-  display: none;
 }
 
 .agy-ctxov-usage {
@@ -250,4 +222,15 @@
   margin-top: 8px;
   padding-top: 7px;
   border-top: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.18));
+}
+
+.agy-ctxov-foot {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.14));
+  color: var(--vscode-descriptionForeground, rgba(204, 204, 204, 0.58));
+  font-size: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

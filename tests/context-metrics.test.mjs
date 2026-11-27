@@ -119,11 +119,12 @@ test('computeContextPct clamps and rejects empty data', () => {
   assert.equal(computeContextPct('x', 500), null);
 });
 
-test('classifyContextLevel uses 75% / 90% thresholds', () => {
+test('classifyContextLevel uses 80% / 95% thresholds', () => {
   assert.equal(classifyContextLevel(54), 'ok');
-  assert.equal(classifyContextLevel(75), 'warn');
-  assert.equal(classifyContextLevel(89), 'warn');
-  assert.equal(classifyContextLevel(90), 'crit');
+  assert.equal(classifyContextLevel(79), 'ok');
+  assert.equal(classifyContextLevel(80), 'warn');
+  assert.equal(classifyContextLevel(94), 'warn');
+  assert.equal(classifyContextLevel(95), 'crit');
   assert.equal(classifyContextLevel(null), 'unknown');
 });
 
@@ -217,13 +218,13 @@ test('db signature changes when a newer row is appended', () => {
   assert.equal(before.pct, 54);
 
   const db = new DatabaseSync(dbPath);
-  const next = encodeGenMetadata({ inTok: 480000, cacheRead: 1000, maxCtx: 512000 });
+  const next = encodeGenMetadata({ inTok: 490000, cacheRead: 1000, maxCtx: 512000 });
   db.prepare('INSERT INTO gen_metadata (idx, data, size) VALUES (?, ?, ?)').run(3, next, next.length);
   db.close();
 
   assert.ok(getConversationDbSignature(dbPath));
   const after = reader.readContextUsage(CID, dir);
-  assert.equal(after.pct, 94);
+  assert.equal(after.pct, 96);
   assert.equal(after.level, 'crit');
   fs.rmSync(dir, { recursive: true, force: true });
 });

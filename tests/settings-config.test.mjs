@@ -8,7 +8,7 @@ import { sanitizeConfigPatch } from '../core/daemon/paths.mjs';
 const base = {
   enabled: true,
   channel: 'auto',
-  modules: { i18n: true, contextUsage: true, contextOverview: true, effortSlider: true, cdpAutoRelaunch: true },
+  modules: { i18n: true, contextUsage: true, effortSlider: true, cdpAutoRelaunch: true },
   contextLimit: 0,
   fallbackContextLimit: 512000,
   selectors: { inputBoxId: 'x' }
@@ -19,8 +19,8 @@ test('module toggles accept only known boolean keys', () => {
     modules: {
       i18n: false,
       contextUsage: true,
-      contextOverview: false,
       effortSlider: false,
+      pixelPets: false,
       cdpAutoRelaunch: false,
       theme: true,
       bogus: 'yes'
@@ -29,8 +29,8 @@ test('module toggles accept only known boolean keys', () => {
   assert.deepEqual(next.modules, {
     i18n: false,
     contextUsage: true,
-    contextOverview: false,
     effortSlider: false,
+    pixelPets: false,
     cdpAutoRelaunch: false
   });
 });

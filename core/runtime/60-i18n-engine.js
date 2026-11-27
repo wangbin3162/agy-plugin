@@ -88,7 +88,7 @@
     }
 
     const CONTAINER_IMMUTABLE_EXCLUDE_SELECTOR =
-      'code, pre, kbd, samp, style, script, noscript, [data-markdown-root], [data-testid="user-message-content"], .agy-user-bubble, .monaco-editor, .monaco-diff-editor, .xterm, .ag-context-ring, .agy-speed-badge, #ag-context-ring-tooltip, #agy-speed-tooltip, .agy-turn-nav, #agy-turn-nav-card, .agy-ctxov, #agy-context-overview, #agy-settings-nav-wrap, #agy-settings-pane';
+      'code, pre, kbd, samp, style, script, noscript, [data-markdown-root], [data-testid="user-message-content"], .agy-user-bubble, .monaco-editor, .monaco-diff-editor, .xterm, .ag-context-ring, .agy-speed-badge, #ag-context-ring-tooltip, #agy-speed-tooltip, .agy-turn-nav, #agy-turn-nav-card, .agy-ctxov, #agy-settings-nav-wrap, #agy-settings-pane';
     const TEXT_IMMUTABLE_EXCLUDE_SELECTOR = 'textarea, input, ' + CONTAINER_IMMUTABLE_EXCLUDE_SELECTOR;
 
     const mergedExcludeParts = splitTopLevelSelectors(DEFAULT_EXCLUDE_I18N);

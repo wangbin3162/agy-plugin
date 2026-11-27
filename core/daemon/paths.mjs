@@ -32,9 +32,9 @@ export const BASE_VERSION = readBaseVersion();
 const EDITABLE_MODULE_KEYS = new Set([
   'i18n',
   'contextUsage',
-  'contextOverview',
   'navigator',
   'effortSlider',
+  'pixelPets',
   'cdpAutoRelaunch'
 ]);
 const VALID_CHANNELS = new Set(['auto', 'stable', 'insiders']);
@@ -216,9 +216,9 @@ export function createBundleController({ safeMode = false, cliChannel = null, cl
     modules: {
       i18n: true,
       contextUsage: true,
-      contextOverview: true,
       navigator: true,
       effortSlider: true,
+      pixelPets: true,
       cdpAutoRelaunch: true
     },
     contextLimit: 0,
@@ -256,17 +256,16 @@ export function createBundleController({ safeMode = false, cliChannel = null, cl
         hasSqlite &&
         fs.existsSync(path.join(RUNTIME_DIR, '65-context-ring.js')) &&
         stylePaths.length > 0,
-      contextOverview:
-        rawModules.contextOverview !== false &&
-        hasSqlite &&
-        fs.existsSync(path.join(RUNTIME_DIR, '70-context-overview.js')) &&
-        stylePaths.some((filePath) => filePath.endsWith('20-context-overview.css')),
       navigator:
         rawModules.navigator !== false && fs.existsSync(path.join(RUNTIME_DIR, '80-turn-navigator.js')),
       effortSlider:
         rawModules.effortSlider !== false &&
         fs.existsSync(path.join(RUNTIME_DIR, '71-effort-slider-vendor.js')) &&
         fs.existsSync(path.join(RUNTIME_DIR, '72-effort-slider.js')),
+      pixelPets:
+        rawModules.pixelPets !== false &&
+        fs.existsSync(path.join(RUNTIME_DIR, '85-pixel-pets.js')) &&
+        fs.existsSync(path.join(STYLES_DIR, '40-pixel-pets.css')),
       cdpAutoRelaunch: rawModules.cdpAutoRelaunch !== false
     };
     const manualContextLimit = Number(userCfg.contextLimit) > 0 ? Math.round(Number(userCfg.contextLimit)) : 0;

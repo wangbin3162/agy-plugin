@@ -11,7 +11,7 @@
     zh: {
       navTitle: 'agy-plugin',
       pageTitle: 'agy-plugin',
-      subtitle: '中文界面、上下文圆环与概览面板。修改会实时写入 user/config.json 并热重载。',
+      subtitle: '中文界面、上下文圆环与悬停明细。修改会实时写入 user/config.json 并热重载。',
       saved: '已保存',
       saving: '保存中…',
       saveFailed: '保存失败',
@@ -20,13 +20,13 @@
       modI18n: '中文界面',
       modI18nDesc: '原地汉化工作台文案、占位符与无障碍标签；关闭后恢复英文。',
       modContext: '上下文用量圆环',
-      modContextDesc: '在输入框工具栏显示当前会话上下文占用，悬停查看百分比。',
-      modContextOverview: '概览上下文面板',
-      modContextOverviewDesc: '在右侧概览显示上下文分类、缓存复用和压缩次数。',
+      modContextDesc: '在输入框工具栏显示圆环与百分比，悬停查看上下文分类、缓存和压缩次数。',
       modNavigator: '对话节点导航',
       modNavigatorDesc: '在对话左侧显示轮次短条，悬停预览提问与回答，点击跳转；会隐藏原生轮次条。',
       modEffort: '思考强度滑块',
       modEffortDesc: '在模型选择菜单底部显示推理档位滑块，拖动即可切换 Low / Medium / High 等档位。',
+      modPets: '像素宠物',
+      modPetsDesc: '在输入框上方显示小钳和紫团两只像素宠物，点击宠物会跳一下。',
       modAuto: '自动重拉 CDP',
       modAutoDesc: '应用未带调试端口启动时，自动尝试重拉。',
       contextUnavailable: '当前 Node 无法读取会话库，上下文功能已停用。',
@@ -91,7 +91,7 @@
     en: {
       navTitle: 'agy-plugin',
       pageTitle: 'agy-plugin',
-      subtitle: 'Chinese UI, context ring and overview panel. Changes are written to user/config.json and hot-reloaded.',
+      subtitle: 'Chinese UI, context ring and hover details. Changes are written to user/config.json and hot-reloaded.',
       saved: 'Saved',
       saving: 'Saving…',
       saveFailed: 'Save failed',
@@ -100,13 +100,13 @@
       modI18n: 'Chinese interface',
       modI18nDesc: 'Translates workbench copy, placeholders and aria labels in place; turn off to restore English.',
       modContext: 'Context usage ring',
-      modContextDesc: 'Shows current conversation context usage in the composer toolbar; hover for the percentage.',
-      modContextOverview: 'Context overview panel',
-      modContextOverviewDesc: 'Shows context categories, cached input and compaction count in the right overview panel.',
+      modContextDesc: 'Shows the context ring and percentage in the composer; hover for categories, cache and compactions.',
       modNavigator: 'Conversation navigator',
       modNavigatorDesc: 'Shows turn bars on the left with hover previews and click-to-jump; hides the native turn rail.',
       modEffort: 'Reasoning effort slider',
       modEffortDesc: 'Adds a reasoning-level slider to the model menu; drag to switch Low / Medium / High.',
+      modPets: 'Pixel pets',
+      modPetsDesc: 'Shows Clawd and Mochi above the composer; click a pet to make it hop.',
       modAuto: 'Auto relaunch with CDP',
       modAutoDesc: 'Relaunch the app with a debugging port when it was started without one.',
       contextUnavailable: 'This Node build cannot read the conversation database; context features are disabled.',
@@ -807,12 +807,9 @@
           disabled: !state.hasSqlite,
           note: state.hasSqlite ? '' : s.contextUnavailable
         }) +
-        switchRow(s.modContextOverview, s.modContextOverviewDesc, 'contextOverview', {
-          disabled: !state.hasSqlite,
-          note: state.hasSqlite ? '' : s.contextUnavailable
-        }) +
         switchRow(s.modNavigator, s.modNavigatorDesc, 'navigator') +
         switchRow(s.modEffort, s.modEffortDesc, 'effortSlider') +
+        switchRow(s.modPets, s.modPetsDesc, 'pixelPets') +
         switchRow(s.modAuto, s.modAutoDesc, 'cdpAutoRelaunch') +
         '</div></section>' +
         '<section><div class="agy-s-section-head"><span class="agy-s-section-title">' +

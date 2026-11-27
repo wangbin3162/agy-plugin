@@ -1,18 +1,18 @@
 # agy-plugin
 
-非官方 macOS 本地插件：通过 CDP 给 Google Antigravity 注入中文界面，在输入框工具栏显示当前会话的上下文用量圆环，在模型选择菜单提供思考强度滑块，并在原生 Settings 内提供插件配置页。不修改 Antigravity 安装包。
+非官方 macOS 本地插件：通过 CDP 给 Google Antigravity 注入中文界面，在输入框工具栏显示上下文圆环与生成速度，在模型选择菜单提供思考强度滑块，在输入框上方显示像素宠物，并在原生 Settings 内提供插件配置页。不修改 Antigravity 安装包。
 
 ## 功能
 
 - 中文界面：就地翻译工作台文案、占位符、`title` 与 `aria-label`，支持 `user/i18n.override.json` 精确覆盖。
-- 上下文用量：输入框底部工具栏显示 15px 圆环，悬停显示百分比、已用 / 上限和模型名。
-- 概览上下文面板：在右侧概览显示已用 / 上限、分类占比、缓存复用、本步新增输入、剩余空间和压缩次数。
-- 模型速率：圆环旁显示 `tok/s`，悬停查看端到端速率、首字耗时、输出 token 和模型名。
+- 上下文用量：输入框底部工具栏显示 16px 圆环与百分比；悬停弹出上下文窗口明细，包含已用 / 上限、分类占比、缓存复用、本步新增输入、剩余空间和压缩次数。
+- 模型速率：圆环旁显示速度表盘与 `tok/s`，高/低速按参考工程着色；悬停查看端到端速率、首字耗时、输出 token 和模型名。
 - 设置页：Antigravity Settings → `agy-plugin`，可开关功能、设置上下文上限与兜底值、切换通道。
 - 字体设置：扫描本机字体，支持全局或分区设置界面 / 对话 / 代码字体。
 - 版本与更新：显示版本、配置 GitHub 更新源，支持检查、SHA-256 校验更新和后台热重载。
 - 对话节点导航：对话左侧显示轮次短条，悬停预览提问/回答/要点，点击跳转到对应轮次；启用时隐藏原生轮次条。
 - 思考强度滑块：完整引入 MIT 上游实现。模型菜单底部显示星尘/胶囊双风格滑条，支持连续物理拖动、档位记忆、Orchestrator 规划器联动、右键动画与刻度设置；单档位模型只读。
+- 像素宠物：输入框上方固定显示小钳（橙色）与紫团（紫色猫）两只 canvas 像素宠物，支持呼吸、眨眼和点击跳动；当前固定两只，不提供选择或切换。
 - 无数据不显示：会话库缺失、格式变化或解析失败时不猜测、不显示占位。
 
 当前不含主题、模型额度、逐轮统计、输入预测和 SSH；后续可移植项见 `docs/extension-roadmap.md`。
@@ -67,9 +67,9 @@ npm run uninstall   # 停止服务、移除启动器、还原英文界面
   "modules": {
     "i18n": true,
     "contextUsage": true,
-    "contextOverview": true,
     "navigator": true,
     "effortSlider": true,
+    "pixelPets": true,
     "cdpAutoRelaunch": true
   },
   "contextLimit": 0,
@@ -85,6 +85,7 @@ npm run uninstall   # 停止服务、移除启动器、还原英文界面
 - `fonts.mode`：`global` 或 `split`；`global/ui/chat/code` 为字体族名称。
 - `updateRepo`：GitHub 更新源，格式 `owner/repo`；留空时只显示本地版本。
 - `effortSlider`：挂载完整思考强度滑块；档位来自 Antigravity 原生模型列表，固定档位模型只读。
+- `pixelPets`：在输入框上方挂载两只像素宠物；关闭后立即移除。
 - 修改后 daemon 会在下一轮同步自动重载，无需重启应用。
 
 更新会从 `updateRepo` 的 `main` 分支读取 `core/manifest.json`，逐文件校验 SHA-256 后替换 `core/`，保留 `user/`，并调用更新后的 `install.mjs` 重启后台服务。更新源必须是你自己的仓库，且目录结构与本项目一致；不要在不可信仓库上点击“应用更新”。
@@ -135,4 +136,4 @@ tests/                    node:test 单元测试
 
 ## 许可
 
-MIT。参考工程：`antigravity-codex-theme`。思考强度滑块完整引入 MIT 项目 `LLYSH-HANNARI/antigravity-Codex-Claude-effort-slider`（v1.5.1），版权与许可证见 `core/THIRD_PARTY_NOTICES.md`。
+MIT。参考工程：`antigravity-codex-theme`。思考强度滑块完整引入 MIT 项目 `LLYSH-HANNARI/antigravity-Codex-Claude-effort-slider`（v1.5.1），版权与许可证见 `core/THIRD_PARTY_NOTICES.md`。像素宠物的交互与像素风格参考 `RMvdesi/obsidian-prism`，源码为独立实现，未复制其 GPL 代码。

@@ -4,9 +4,9 @@
   "modules": {
     "i18n": true,
     "contextUsage": true,
-    "contextOverview": true,
     "navigator": true,
     "effortSlider": true,
+    "pixelPets": true,
     "cdpAutoRelaunch": true
   },
   "contextLimit": 0,

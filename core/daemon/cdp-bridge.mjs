@@ -365,11 +365,7 @@ export function createCdpManager({
         const syncContextForSession = async (force = false) => {
           if (!contextReader || !hostConfirmed || !checkLockOwnership()) return;
           const { activeConfig } = bundleCtrl.getState();
-          if (
-            !activeConfig.enabled ||
-            (!activeConfig.modules.contextUsage && !activeConfig.modules.contextOverview)
-          )
-            return;
+          if (!activeConfig.enabled || !activeConfig.modules.contextUsage) return;
           if (contextSyncing) return;
           contextSyncing = true;
           try {

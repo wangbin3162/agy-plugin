@@ -260,7 +260,7 @@ function loadSettings(dom) {
     IS_SWARM_PLUGIN_FRAME: false,
     ENABLED: true,
     PATCH_VERSION: '0.1.0-auto-test',
-    MODULES: { i18n: true, contextUsage: true, contextOverview: true, cdpAutoRelaunch: true },
+    MODULES: { i18n: true, contextUsage: true, cdpAutoRelaunch: true },
     boot: {
       userConfig: config,
       userConfigPath: '/tmp/agy/user/config.json',
@@ -307,7 +307,7 @@ test('opening the tab renders Chinese settings and fetches daemon state', async 
   const pane = dom.document.getElementById('agy-settings-pane');
   assert.match(pane.innerHTML, /中文界面/);
   assert.match(pane.innerHTML, /上下文用量圆环/);
-  assert.match(pane.innerHTML, /概览上下文面板/);
+  assert.match(pane.innerHTML, /像素宠物/);
   assert.match(pane.innerHTML, /字体/);
   assert.match(pane.innerHTML, /PingFang SC/);
   assert.match(pane.innerHTML, /版本与更新/);

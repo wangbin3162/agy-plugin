@@ -13,7 +13,6 @@ test('bundle controller assembles i18n dict, context CSS and runtime', () => {
 
   assert.equal(activeConfig.modules.i18n, true);
   assert.equal(activeConfig.modules.contextUsage, true);
-  assert.equal(activeConfig.modules.contextOverview, true);
   assert.equal(activeConfig.modules.effortSlider, true);
   assert.equal(activeConfig.fallbackContextLimit, 512000);
   assert.ok(cachedPatchVersion.startsWith('0.1.0-'));
@@ -29,6 +28,7 @@ test('bundle controller assembles i18n dict, context CSS and runtime', () => {
   assert.match(cachedInjectScript, /installCodexEffortSlider/);
   assert.match(cachedInjectScript, /ces-ag-effort-row/);
   assert.match(cachedInjectScript, /__agyEffortSliderDisableAutoBoot/);
+  assert.match(cachedInjectScript, /__agy_pixel_pets_helpers/);
   assert.match(cachedInjectScript, /版本与更新/);
   assert.match(cachedInjectScript, /scanAndTranslate/);
   assert.ok(cachedInjectScript.includes('.ag-context-ring'));
@@ -44,6 +44,7 @@ test('runtime order keeps head, i18n, ring and tail deterministic', () => {
     '72-effort-slider.js',
     '75-settings-ui.js',
     '80-turn-navigator.js',
+    '85-pixel-pets.js',
     '90-tail.js'
   ]);
   assert.deepEqual([...STYLE_FILES], [
@@ -51,9 +52,10 @@ test('runtime order keeps head, i18n, ring and tail deterministic', () => {
     '10-settings-ui.css',
     '20-context-overview.css',
     '20-turn-nav.css',
-    '30-effort-slider.css'
+    '30-effort-slider.css',
+    '40-pixel-pets.css'
   ]);
-  assert.deepEqual([...BUNDLED_FEATURES], ['i18n', 'contextUsage', 'contextOverview', 'effortSlider']);
+  assert.deepEqual([...BUNDLED_FEATURES], ['i18n', 'contextUsage', 'effortSlider', 'pixelPets']);
 });
 
 test('context module is disabled when node:sqlite is unavailable', () => {
@@ -62,7 +64,6 @@ test('context module is disabled when node:sqlite is unavailable', () => {
   const { activeConfig } = ctrl.getState();
   assert.equal(activeConfig.modules.i18n, true);
   assert.equal(activeConfig.modules.contextUsage, false);
-  assert.equal(activeConfig.modules.contextOverview, false);
 });
 
 test('override dictionary ignores comments and non-string values', () => {

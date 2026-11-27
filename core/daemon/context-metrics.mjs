@@ -20,8 +20,8 @@ export function classifyContextLevel(pct) {
   if (pct === null || pct === undefined || pct === '') return 'unknown';
   const p = Number(pct);
   if (!Number.isFinite(p)) return 'unknown';
-  if (p >= 90) return 'crit';
-  if (p >= 75) return 'warn';
+  if (p >= 95) return 'crit';
+  if (p >= 80) return 'warn';
   return 'ok';
 }
 

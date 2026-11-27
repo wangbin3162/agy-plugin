@@ -7,8 +7,9 @@
   const AG_CTX_TOOLTIP_ID = 'ag-context-ring-tooltip';
   const AG_CTX_SPEED_TOOLTIP_ID = 'agy-speed-tooltip';
   const AG_CTX_UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-  const AG_CTX_SIZE = 15;
-  const AG_CTX_RADIUS = 6;
+  const AG_CTX_SIZE = 18;
+  const AG_CTX_PX = 16;
+  const AG_CTX_RADIUS = 6.5;
   const AG_CTX_CIRCUMFERENCE = 2 * Math.PI * AG_CTX_RADIUS;
 
   const ctxByCid = (window.__ag_context_by_cid = window.__ag_context_by_cid || Object.create(null));
@@ -31,15 +32,16 @@
   function agCtxLevel(pct) {
     const p = Number(pct);
     if (!Number.isFinite(p)) return 'unknown';
-    if (p >= 90) return 'crit';
-    if (p >= 75) return 'warn';
+    if (p >= 95) return 'crit';
+    if (p >= 80) return 'warn';
     return 'ok';
   }
 
   function agCtxFormatTokens(raw) {
     const n = Math.max(0, Number(raw) || 0);
-    if (n >= 1000000) return `${(n / 1000000).toFixed(n >= 10000000 ? 0 : 1)}M`;
-    if (n >= 1000) return `${Math.round(n / 1000)}k`;
+    const trim = (text) => text.replace(/\.0$/, '');
+    if (n >= 1000000) return `${trim((n / 1000000).toFixed(1))}M`;
+    if (n >= 1000) return `${trim((n / 1000).toFixed(1))}k`;
     return String(Math.round(n));
   }
 
@@ -48,7 +50,7 @@
     const lv = level || agCtxLevel(p);
     const offset = AG_CTX_CIRCUMFERENCE * (1 - p / 100);
     return (
-      `<svg class="ag-ctx-ring-svg" width="${AG_CTX_SIZE}" height="${AG_CTX_SIZE}" viewBox="0 0 ${AG_CTX_SIZE} ${AG_CTX_SIZE}" aria-hidden="true" focusable="false">` +
+      `<svg class="ag-ctx-ring-svg" width="${AG_CTX_PX}" height="${AG_CTX_PX}" viewBox="0 0 ${AG_CTX_SIZE} ${AG_CTX_SIZE}" aria-hidden="true" focusable="false">` +
       `<circle class="ag-ctx-ring-track" cx="${AG_CTX_SIZE / 2}" cy="${AG_CTX_SIZE / 2}" r="${AG_CTX_RADIUS}"></circle>` +
       `<circle class="ag-ctx-ring-arc ag-ctx-level-${lv}" cx="${AG_CTX_SIZE / 2}" cy="${AG_CTX_SIZE / 2}" r="${AG_CTX_RADIUS}" ` +
       `stroke-dasharray="${AG_CTX_CIRCUMFERENCE.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"></circle>` +
@@ -62,16 +64,17 @@
     const ctx = Number(payload.ctx) || 0;
     if (limit <= 0 || ctx <= 0) return null;
     const pct = agCtxClampPct(payload.pct);
-    const level = payload.level || agCtxLevel(pct);
+    const level = agCtxLevel(pct);
     return {
       pct,
       level,
       used: agCtxFormatTokens(ctx),
       limit: agCtxFormatTokens(limit),
       model: String(payload.model || '').replace(/\s*\([^)]*\)\s*$/, '').trim(),
-      aria: `上下文用量 ${pct}%`,
+      aria: `上下文用量 ${pct}%，已用 ${agCtxFormatTokens(ctx)} / 上限 ${agCtxFormatTokens(limit)}`,
       pctText: `上下文用量 ${pct}%`,
-      detailText: `已用 ${agCtxFormatTokens(ctx)} / 上限 ${agCtxFormatTokens(limit)}`
+      detailText: `已用 ${agCtxFormatTokens(ctx)} / 上限 ${agCtxFormatTokens(limit)}`,
+      ringLabel: `${pct}%`
     };
   }
 
@@ -81,6 +84,7 @@
     const outTok = Number(payload.outTok) || 0;
     if (tps <= 0 || outTok <= 0) return null;
     const label = `${tps >= 10 ? Math.round(tps) : tps.toFixed(1)} tok/s`;
+    const level = tps >= 60 ? 'fast' : tps < 25 ? 'slow' : 'normal';
     const e2e = Number(payload.e2eTps) || 0;
     const ttft = Number(payload.ttft) || 0;
     const parts = [];
@@ -91,7 +95,8 @@
       label,
       aria: `生成速率 ${label}`,
       detailText: parts.join(' · '),
-      model: String(payload.model || '').replace(/\s*\([^)]*\)\s*$/, '').trim()
+      model: String(payload.model || '').replace(/\s*\([^)]*\)\s*$/, '').trim(),
+      level
     };
   }
 
@@ -221,15 +226,46 @@
   function agCtxPositionTooltip(ring) {
     const tt = agCtxEnsureTooltip();
     const rect = ring.getBoundingClientRect();
+    const center = rect.left + rect.width / 2;
+    tt.setAttribute('data-placement', 'top');
     tt.style.left = `${Math.round(rect.left + rect.width / 2)}px`;
     tt.style.top = `${Math.round(rect.top - 8)}px`;
+    tt.setAttribute('data-visible', '1');
+
+    let box = null;
+    try {
+      box = tt.getBoundingClientRect();
+    } catch (e) {}
+    const width = box ? Number(box.width) || 0 : 0;
+    const height = box ? Number(box.height) || 0 : 0;
+    const viewportWidth = Number(window.innerWidth) || 0;
+    const margin = 8;
+    if (width > 0 && viewportWidth > 0) {
+      const minCenter = margin + width / 2;
+      const maxCenter = viewportWidth - margin - width / 2;
+      const clamped = Math.min(Math.max(center, minCenter), maxCenter);
+      tt.style.left = `${Math.round(clamped)}px`;
+    }
+    if (height > 0 && rect.top - margin - height < margin) {
+      tt.setAttribute('data-placement', 'bottom');
+      tt.style.top = `${Math.round(rect.bottom + margin)}px`;
+    }
   }
 
   function agCtxShowTooltip(ring) {
-    const desc = agCtxDescribe(ring.__agCtxPayload);
+    const payload = ring.__agCtxPayload;
+    const desc = agCtxDescribe(payload);
     if (!desc) return;
     const tt = agCtxEnsureTooltip();
     tt.textContent = '';
+    const richHtml = typeof agCtxOvBuildHtml === 'function' ? agCtxOvBuildHtml(payload) : '';
+    if (richHtml) {
+      tt.className = 'ag-context-ring-tooltip ag-ctx-detail-card';
+      tt.innerHTML = richHtml;
+      agCtxPositionTooltip(ring);
+      return;
+    }
+    tt.className = 'ag-context-ring-tooltip';
     const pctEl = document.createElement('div');
     pctEl.className = 'ag-ctx-tt-pct';
     pctEl.textContent = desc.pctText;
@@ -245,7 +281,6 @@
       tt.appendChild(modelEl);
     }
     agCtxPositionTooltip(ring);
-    tt.setAttribute('data-visible', '1');
   }
 
   function agCtxHideTooltip() {
@@ -375,10 +410,13 @@
     ring.__agCtxPayload = payload;
     ring.setAttribute('data-level', desc.level);
     ring.setAttribute('aria-label', desc.aria);
+    ring.setAttribute('aria-describedby', AG_CTX_TOOLTIP_ID);
     const svg = agCtxBuildRingSvg(desc.pct, desc.level);
-    if (ring.getAttribute('data-ag-svg-pct') !== `${desc.pct}:${desc.level}`) {
-      ring.innerHTML = svg;
-      ring.setAttribute('data-ag-svg-pct', `${desc.pct}:${desc.level}`);
+    const label = `<span class="ag-context-pct">${desc.ringLabel}</span>`;
+    const ringSig = `${desc.pct}:${desc.level}:${desc.ringLabel}`;
+    if (ring.getAttribute('data-ag-svg-pct') !== ringSig) {
+      ring.innerHTML = svg + label;
+      ring.setAttribute('data-ag-svg-pct', ringSig);
     }
     const tt = ctxTooltipEl;
     if (tt && tt.getAttribute('data-visible') === '1' && ring.matches(':hover')) agCtxShowTooltip(ring);
@@ -425,10 +463,10 @@
       }
       speed.__agySpeedPayload = payload;
       speed.setAttribute('aria-label', speedDesc.aria);
+      speed.setAttribute('data-level', speedDesc.level);
       if (speed.textContent !== speedDesc.label) speed.textContent = speedDesc.label;
-      const ref = ring && ring.parentElement === anchor.row ? ring : anchor.right;
-      if (speed.parentElement !== anchor.row || speed.nextElementSibling !== ref) {
-        anchor.row.insertBefore(speed, ref);
+      if (speed.parentElement !== anchor.row || speed.nextElementSibling !== anchor.right) {
+        anchor.row.insertBefore(speed, anchor.right);
       }
       const tt = speedTooltipEl;
       if (tt && tt.getAttribute('data-visible') === '1' && speed.matches(':hover')) {
@@ -501,13 +539,7 @@
           ? [payloads]
           : [];
     for (let i = 0; i < list.length; i++) agCtxRememberPayload(list[i]);
-    const mounted = MODULES.contextUsage ? agCtxEnsureAll() : 0;
-    if (MODULES.contextOverview && typeof agCtxOvUpdate === 'function') {
-      try {
-        agCtxOvUpdate(list);
-      } catch (e) {}
-    }
-    return mounted;
+    return MODULES.contextUsage ? agCtxEnsureAll() : 0;
   }
 
   function agCtxGetCids() {

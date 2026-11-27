@@ -192,8 +192,11 @@ function createDom() {
   return { body, holder, inputBox, row, leftGroup, rightGroup, trigger, document };
 }
 
-function loadRing(dom) {
+function loadRing(dom, withDetails = false) {
   const source = fs.readFileSync(path.join(ROOT_DIR, 'core', 'runtime', '65-context-ring.js'), 'utf8');
+  const detailsSource = withDetails
+    ? fs.readFileSync(path.join(ROOT_DIR, 'core', 'runtime', '70-context-overview.js'), 'utf8')
+    : '';
   const sandbox = {
     console,
     Math,
@@ -209,14 +212,16 @@ function loadRing(dom) {
     clearInterval,
     SELECTORS: { inputBoxId: INPUT_ID, homeGreeting: HOME_GREETING },
     MODULES: { contextUsage: true },
-    window: {},
+    window: { innerWidth: 1200 },
     document: dom.document
   };
   vm.createContext(sandbox);
   vm.runInContext(
     `${source}
+${detailsSource}
 globalThis.__api = {
   helpers: window.__ag_context_ring_helpers,
+  details: window.__agy_context_details_helpers,
   apply: window.__ag_context_apply,
   ensureAll: agCtxEnsureAll,
   dispose: agCtxDispose
@@ -247,18 +252,24 @@ test('ring helpers clamp, format and describe usage', () => {
   assert.equal(h.clampPct(105), 100);
   assert.equal(h.clampPct(53.7), 54);
   assert.equal(h.level(54), 'ok');
-  assert.equal(h.level(75), 'warn');
-  assert.equal(h.level(90), 'crit');
-  assert.equal(h.formatTokens(276090), '276k');
+  assert.equal(h.level(79), 'ok');
+  assert.equal(h.level(80), 'warn');
+  assert.equal(h.level(94), 'warn');
+  assert.equal(h.level(95), 'crit');
+  assert.equal(h.formatTokens(276090), '276.1k');
   assert.equal(h.formatTokens(512000), '512k');
   assert.equal(h.formatTokens(1500000), '1.5M');
   assert.equal(h.formatTokens(999), '999');
-  assert.equal(h.describe(payload()).aria, '上下文用量 54%');
-  assert.equal(h.describe(payload()).detailText, '已用 276k / 上限 512k');
+  assert.equal(h.describe(payload()).aria, '上下文用量 54%，已用 276.1k / 上限 512k');
+  assert.equal(h.describe(payload()).detailText, '已用 276.1k / 上限 512k');
+  assert.equal(h.describe(payload()).ringLabel, '54%');
   assert.equal(h.describe(payload({ hasData: false })), null);
   assert.equal(h.describeSpeed(payload()), null);
   const speed = h.describeSpeed(payload({ tps: 42.4, e2eTps: 35.2, ttft: 1.2, outTok: 512 }));
   assert.equal(speed.label, '42 tok/s');
+  assert.equal(speed.level, 'normal');
+  assert.equal(h.describeSpeed(payload({ tps: 72, outTok: 512 })).level, 'fast');
+  assert.equal(h.describeSpeed(payload({ tps: 18, outTok: 512 })).level, 'slow');
   assert.match(speed.detailText, /端到端 35 tok\/s/);
   assert.match(speed.detailText, /首字 1\.2s/);
   assert.match(speed.detailText, /输出 512 tok/);
@@ -268,7 +279,7 @@ test('ring svg tracks percentage and level', () => {
   const api = loadRing(createDom());
   const svg = api.helpers.buildRingSvg(54, 'ok');
   assert.match(svg, /ag-ctx-ring-arc ag-ctx-level-ok/);
-  assert.match(svg, /stroke-dashoffset="17\.34"/);
+  assert.match(svg, /stroke-dashoffset="18\.79"/);
   assert.match(api.helpers.buildRingSvg(100, 'crit'), /stroke-dashoffset="0\.00"/);
 });
 
@@ -279,13 +290,15 @@ test('apply mounts one ring before the right toolbar group', () => {
   assert.equal(applied, 1);
   const ring = dom.inputBox.querySelector('.ag-context-ring');
   assert.ok(ring);
-  assert.equal(ring.getAttribute('aria-label'), '上下文用量 54%');
+  assert.equal(ring.getAttribute('aria-label'), '上下文用量 54%，已用 276.1k / 上限 512k');
   assert.equal(ring.getAttribute('data-level'), 'ok');
+  assert.match(ring.innerHTML, /ag-context-pct/);
+  assert.match(ring.innerHTML, />54%</);
   assert.deepEqual(dom.row.children, [dom.leftGroup, ring, dom.rightGroup]);
 
-  api.apply([payload({ pct: 92, level: 'crit', updatedAt: 2000 })]);
+  api.apply([payload({ pct: 96, level: 'crit', updatedAt: 2000 })]);
   assert.equal(ring.getAttribute('data-level'), 'crit');
-  assert.equal(ring.getAttribute('aria-label'), '上下文用量 92%');
+  assert.equal(ring.getAttribute('aria-label'), '上下文用量 96%，已用 276.1k / 上限 512k');
   assert.match(ring.innerHTML, /ag-ctx-level-crit/);
 });
 
@@ -299,11 +312,46 @@ test('speed badge mounts next to the ring and hides without rate data', () => {
   assert.ok(speed);
   assert.equal(speed.textContent, '42 tok/s');
   assert.equal(speed.getAttribute('aria-label'), '生成速率 42 tok/s');
-  assert.deepEqual(dom.row.children, [dom.leftGroup, speed, ring, dom.rightGroup]);
+  assert.equal(speed.getAttribute('data-level'), 'normal');
+  assert.deepEqual(dom.row.children, [dom.leftGroup, ring, speed, dom.rightGroup]);
 
   api.apply([payload({ hasData: false, tps: 0, outTok: 0, updatedAt: 1200 })]);
   assert.equal(dom.inputBox.querySelector('.agy-speed-badge'), null);
   assert.equal(dom.inputBox.querySelector('.ag-context-ring'), null);
+});
+
+test('ring hover opens the rich context detail card', async (t) => {
+  const dom = createDom();
+  const api = loadRing(dom, true);
+  t.after(() => api.dispose());
+  api.apply([
+    payload({
+      compactions: 3,
+      inputTokens: 2617,
+      cacheReadTokens: 273473,
+      categories: [
+        { key: 'chat-messages', label: 'Chat Messages', tokens: 260000 },
+        { key: 'tools', label: 'Tools', tokens: 10000 },
+        { key: 'mcp-tools', label: 'Mcp Tools', tokens: 341 }
+      ]
+    })
+  ]);
+  const ring = dom.inputBox.querySelector('.ag-context-ring');
+  assert.ok(ring);
+  ring.dispatchEvent({ type: 'mouseenter' });
+  await new Promise((resolve) => setTimeout(resolve, 90));
+  const tooltip = dom.body.querySelector('#ag-context-ring-tooltip');
+  assert.ok(tooltip);
+  assert.equal(tooltip.getAttribute('data-visible'), '1');
+  assert.match(tooltip.className, /ag-ctx-detail-card/);
+  assert.match(tooltip.innerHTML, /上下文窗口/);
+  assert.match(tooltip.innerHTML, /消息/);
+  assert.match(tooltip.innerHTML, /MCP Tools/);
+  assert.match(tooltip.innerHTML, /已压缩 3 次/);
+  assert.match(tooltip.innerHTML, /缓存复用上下文/);
+  assert.match(tooltip.innerHTML, /本步新增输入/);
+  assert.match(tooltip.innerHTML, /剩余空间/);
+  assert.doesNotMatch(tooltip.innerHTML, /子智能体上下文/);
 });
 
 test('apply removes the ring when data becomes unavailable', () => {

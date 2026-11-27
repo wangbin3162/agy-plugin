@@ -1,0 +1,65 @@
+/* agy-plugin：输入框上方的两只像素宠物 */
+#agy-pixel-pets {
+  position: fixed;
+  z-index: 9000;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  width: 148px;
+  height: 66px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 160ms ease, transform 160ms ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#agy-pixel-pets[data-visible="1"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#agy-pixel-pets .agy-pixel-pet {
+  position: relative;
+  flex: 0 0 72px;
+  width: 72px;
+  height: 66px;
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+  border-radius: 10px;
+  transition: transform 120ms ease;
+}
+
+#agy-pixel-pets .agy-pixel-pet:hover {
+  transform: translateY(-2px);
+}
+
+#agy-pixel-pets .agy-pixel-pet:active {
+  transform: translateY(0);
+}
+
+#agy-pixel-pets .agy-pixel-pet:focus-visible {
+  outline: 2px solid var(--primary, #2f75c3);
+  outline-offset: 2px;
+}
+
+#agy-pixel-pets .agy-pixel-pet-canvas {
+  display: block;
+  width: 72px;
+  height: 66px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#agy-pixel-pets .agy-pixel-pet:hover .agy-pixel-pet-canvas {
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.16));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #agy-pixel-pets,
+  #agy-pixel-pets .agy-pixel-pet {
+    transition: none;
+  }
+}
