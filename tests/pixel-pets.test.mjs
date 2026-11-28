@@ -213,18 +213,19 @@ globalThis.__api = {
   return { api: sandbox.__api, window };
 }
 
-test('pixel pet sprites are two 18-column frames with valid palette cells', () => {
+test('pixel pet sprites are two 16-column frames with valid palette cells', () => {
   const { api } = loadPets(createDom());
   assert.equal(api.helpers.specs.length, 2);
   for (const spec of api.helpers.specs) {
-    assert.equal(spec.rows.length, 12);
-    for (const row of spec.rows) assert.equal(row.length, 18);
+    assert.equal(spec.rows.length, 10);
+    for (const row of spec.rows) assert.equal(row.length, 16);
     for (const row of spec.rows) {
       for (const ch of row) {
         if (ch === '.') continue;
         assert.ok(spec.palette[ch], `${spec.id} 含无效像素 ${ch}`);
       }
     }
+    assert.ok(spec.art && spec.art.body && spec.art.eyes && spec.art.legs);
   }
 });
 
@@ -285,4 +286,204 @@ test('start mounts two pets above the composer and click updates pet state', (t)
   assert.equal(window.__agy_pixel_pets_last.count, 1);
   api.dispose();
   assert.equal(dom.document.getElementById('agy-pixel-pets'), null);
+});
+
+test('pointer drag moves the pet, tilts it and drops it into ballistic fall', (t) => {
+  const dom = createDom();
+  const { api } = loadPets(dom);
+  t.after(() => api.dispose());
+  api.start();
+  const petEl = dom.document.getElementById('agy-pixel-pets').children[0];
+
+  petEl.dispatchEvent({
+    type: 'pointerdown',
+    button: 0,
+    pointerId: 1,
+    clientX: 100,
+    clientY: 100,
+    preventDefault() {},
+    stopPropagation() {}
+  });
+  petEl.dispatchEvent({
+    type: 'pointermove',
+    pointerId: 1,
+    clientX: 160,
+    clientY: 126,
+    preventDefault() {},
+    stopPropagation() {}
+  });
+
+  let state = api.helpers.getState()[0];
+  assert.equal(state.dragging, true);
+  assert.equal(state.flying, false);
+  assert.equal(state.offsetX, 60);
+  assert.equal(state.offsetY, 26);
+  assert.equal(petEl.getAttribute('data-dragging'), '1');
+  assert.match(petEl.style.transform, /translate3d\(60px, 26px, 0\)/);
+
+  petEl.dispatchEvent({
+    type: 'pointerup',
+    pointerId: 1,
+    clientX: 160,
+    clientY: 126,
+    preventDefault() {},
+    stopPropagation() {}
+  });
+  state = api.helpers.getState()[0];
+  assert.equal(state.dragging, false);
+  assert.equal(state.flying, true);
+  assert.equal(state.anchored, false);
+  assert.equal(petEl.getAttribute('data-dragging'), null);
+});
+
+test('five pokes escalate animation modes and feeding clears the sulk counter', (t) => {
+  const dom = createDom();
+  const { api, window } = loadPets(dom);
+  t.after(() => api.dispose());
+  api.start();
+
+  const expected = ['happy', 'jiggle', 'tilt', 'wow', 'sulk'];
+  for (let i = 0; i < expected.length; i++) {
+    const state = api.helpers.poke('cat').find((pet) => pet.id === 'cat');
+    assert.equal(state.mode, expected[i]);
+    if (i < expected.length - 1) assert.equal(state.pokes, i + 1);
+    assert.equal(window.__agy_pixel_pets_last.action, expected[i]);
+  }
+  const afterSulk = api.helpers.getState().find((pet) => pet.id === 'cat');
+  assert.equal(afterSulk.pokes, 0);
+
+  const afterDonut = api.helpers.feed('cat', 'donut').find((pet) => pet.id === 'cat');
+  assert.equal(afterDonut.mode, 'feed');
+  assert.equal(afterDonut.pokes, 0);
+  assert.equal(window.__agy_pixel_pets_last.action, 'donut');
+});
+
+test('long press pets the animal without counting a poke', async (t) => {
+  const dom = createDom();
+  const { api } = loadPets(dom);
+  t.after(() => api.dispose());
+  api.start();
+  const petEl = dom.document.getElementById('agy-pixel-pets').children[1];
+
+  petEl.dispatchEvent({
+    type: 'pointerdown',
+    button: 0,
+    pointerId: 1,
+    clientX: 300,
+    clientY: 400,
+    preventDefault() {},
+    stopPropagation() {}
+  });
+  await new Promise((resolve) => setTimeout(resolve, 420));
+
+  let state = api.helpers.getState().find((pet) => pet.id === 'cat');
+  assert.equal(state.petting, true);
+  assert.equal(state.mode, 'pet');
+
+  petEl.dispatchEvent({
+    type: 'pointerup',
+    pointerId: 1,
+    clientX: 300,
+    clientY: 400,
+    preventDefault() {},
+    stopPropagation() {}
+  });
+  state = api.helpers.getState().find((pet) => pet.id === 'cat');
+  assert.equal(state.petting, false);
+  assert.equal(state.pokes, 0);
+  assert.equal(state.mode, 'happy');
+});
+
+test('dragging a pet onto its partner snaps into a two-level tower', (t) => {
+  const dom = createDom();
+  const { api, window } = loadPets(dom);
+  t.after(() => api.dispose());
+  api.start();
+  const stage = dom.document.getElementById('agy-pixel-pets');
+  const clawdEl = stage.children[0];
+
+  clawdEl.dispatchEvent({
+    type: 'pointerdown',
+    button: 0,
+    pointerId: 2,
+    clientX: 100,
+    clientY: 100,
+    preventDefault() {},
+    stopPropagation() {}
+  });
+  clawdEl.dispatchEvent({
+    type: 'pointermove',
+    pointerId: 2,
+    clientX: 176,
+    clientY: 74,
+    preventDefault() {},
+    stopPropagation() {}
+  });
+
+  assert.equal(stage.children[1].getAttribute('data-stack-hint'), '1');
+  let clawd = api.helpers.getState().find((pet) => pet.id === 'clawd');
+  assert.equal(clawd.stackDepth, 0);
+  assert.equal(clawd.offsetX, 76);
+  assert.equal(clawd.offsetY, -26);
+
+  clawdEl.dispatchEvent({
+    type: 'pointerup',
+    pointerId: 2,
+    clientX: 176,
+    clientY: 74,
+    preventDefault() {},
+    stopPropagation() {}
+  });
+
+  clawd = api.helpers.getState().find((pet) => pet.id === 'clawd');
+  assert.equal(clawd.stackedOn, 'cat');
+  assert.equal(clawd.stackDepth, 1);
+  assert.equal(clawd.flying, false);
+  assert.equal(window.__agy_pixel_pets_last.action, 'stack');
+  assert.equal(stage.children[1].getAttribute('data-stack-hint'), null);
+
+  // 拖动底座时整座塔一起移动
+  const catEl = stage.children[1];
+  catEl.dispatchEvent({
+    type: 'pointerdown',
+    button: 0,
+    pointerId: 3,
+    clientX: 500,
+    clientY: 500,
+    preventDefault() {},
+    stopPropagation() {}
+  });
+  catEl.dispatchEvent({
+    type: 'pointermove',
+    pointerId: 3,
+    clientX: 520,
+    clientY: 500,
+    preventDefault() {},
+    stopPropagation() {}
+  });
+  const cat = api.helpers.getState().find((pet) => pet.id === 'cat');
+  clawd = api.helpers.getState().find((pet) => pet.id === 'clawd');
+  assert.equal(cat.offsetX, 20);
+  assert.equal(clawd.stackedOn, 'cat');
+  assert.equal(clawd.offsetX, 96);
+  assert.equal(clawd.offsetY, -26);
+});
+
+test('unstack helper releases the top pet without losing its position', (t) => {
+  const dom = createDom();
+  const { api } = loadPets(dom);
+  t.after(() => api.dispose());
+  api.start();
+
+  let state = api.helpers.stack('cat', 'clawd');
+  let cat = state.find((pet) => pet.id === 'cat');
+  assert.equal(cat.stackedOn, 'clawd');
+  assert.equal(cat.offsetX, -76);
+  assert.equal(cat.offsetY, -26);
+
+  state = api.helpers.unstack('cat');
+  cat = state.find((pet) => pet.id === 'cat');
+  assert.equal(cat.stackedOn, null);
+  assert.equal(cat.offsetX, -76);
+  assert.equal(cat.offsetY, -26);
 });

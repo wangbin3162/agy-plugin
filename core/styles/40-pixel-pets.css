@@ -9,15 +9,17 @@
   height: 66px;
   pointer-events: none;
   opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 160ms ease, transform 160ms ease;
+  transition: opacity 160ms ease;
   user-select: none;
   -webkit-user-select: none;
 }
 
 #agy-pixel-pets[data-visible="1"] {
   opacity: 1;
-  transform: translateY(0);
+}
+
+#agy-pixel-pets[data-visible="0"] .agy-pixel-pet {
+  pointer-events: none !important;
 }
 
 #agy-pixel-pets .agy-pixel-pet {
@@ -26,18 +28,18 @@
   width: 72px;
   height: 66px;
   pointer-events: auto;
-  cursor: pointer;
+  cursor: grab;
   outline: none;
   border-radius: 10px;
-  transition: transform 120ms ease;
+  transform: translate3d(0, 0, 0);
+  touch-action: none;
+  -webkit-user-drag: none;
 }
 
-#agy-pixel-pets .agy-pixel-pet:hover {
-  transform: translateY(-2px);
-}
-
-#agy-pixel-pets .agy-pixel-pet:active {
-  transform: translateY(0);
+#agy-pixel-pets .agy-pixel-pet[data-dragging="1"] {
+  cursor: grabbing;
+  z-index: 2;
+  will-change: transform;
 }
 
 #agy-pixel-pets .agy-pixel-pet:focus-visible {
@@ -51,15 +53,29 @@
   height: 66px;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
+  transform-origin: 50% 92%;
+  will-change: transform;
 }
 
 #agy-pixel-pets .agy-pixel-pet:hover .agy-pixel-pet-canvas {
   filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.16));
 }
 
+#agy-pixel-pets .agy-pixel-pet[data-stack-hint="1"] .agy-pixel-pet-canvas {
+  animation: agy-pet-stack-pulse 900ms ease-in-out infinite;
+}
+
+@keyframes agy-pet-stack-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 3px rgba(148, 127, 214, 0.6)) drop-shadow(0 0 6px rgba(217, 119, 87, 0.28));
+  }
+  50% {
+    filter: drop-shadow(0 0 5px rgba(148, 127, 214, 0.95)) drop-shadow(0 0 10px rgba(217, 119, 87, 0.5)) brightness(1.1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  #agy-pixel-pets,
-  #agy-pixel-pets .agy-pixel-pet {
+  #agy-pixel-pets {
     transition: none;
   }
 }

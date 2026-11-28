@@ -3,7 +3,7 @@
 ## obsidian-prism（仅行为参考）
 
 - Source: <https://github.com/RMvdesi/obsidian-prism>
-- Scope: `core/runtime/85-pixel-pets.js` 的像素宠物交互与视觉方向参考
+- Scope: `core/runtime/85-pixel-pets.js` 的像素宠物交互与视觉方向参考（16×10 方块造型语法、塔叠、拖拽物理与互动动作）
 - License: GPL-3.0-only（未复制或改编上游源码）
 
 本项目的像素宠物为独立实现：自行编写精灵栅格、canvas 绘制、动画与定位逻辑，没有引入上游 `dual-mascot-rig.js` 或其他 GPL 源码。

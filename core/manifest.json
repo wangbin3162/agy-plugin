@@ -96,8 +96,8 @@
       "bytes": 16239
     },
     "runtime/85-pixel-pets.js": {
-      "sha256": "46c9617709804108e9149b256450ae888a2cdbf250ec2942f7ff9b014eed1413",
-      "bytes": 15123
+      "sha256": "678ce8972a654959db1164567da5d2faaae9a41d3d679fa6e616f0f7dd6768d3",
+      "bytes": 66328
     },
     "runtime/90-tail.js": {
       "sha256": "946cad26d9858c461350953e97119632b4129500995f6fe5c34c3119eb6d72ea",
@@ -128,12 +128,12 @@
       "bytes": 194
     },
     "styles/40-pixel-pets.css": {
-      "sha256": "55b49fc20b7f87dbc2b1766158e13f24a894b688eb7516ccca40af98c04eac55",
-      "bytes": 1339
+      "sha256": "85d7ecbe06f79d23cc868f15b1cb708cbaf992cb8ce628b83cade23fa194e425",
+      "bytes": 1817
     },
     "THIRD_PARTY_NOTICES.md": {
-      "sha256": "a75c41da2bd4d0883021c42c9aeb1af80733e89a5f4f517218d421fc8874401e",
-      "bytes": 1770
+      "sha256": "3a5f1b6bbd5aac1a6d395cc825a8ab07cc5a66a82ab32d03521d42faab4c985e",
+      "bytes": 1840
     }
   }
 }
