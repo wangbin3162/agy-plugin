@@ -251,7 +251,7 @@ test('stage position anchors above the composer and stays inside the viewport', 
     api.helpers.stageSize
   );
   assert.equal(pos.visible, true);
-  assert.equal(pos.left, 740);
+  assert.equal(pos.left, 768);
   assert.equal(pos.top, 440);
   const clamped = api.helpers.computePosition(
     { top: 4, right: 100, left: 0, width: 100 },
@@ -278,7 +278,7 @@ test('start mounts two pets above the composer and click updates pet state', (t)
   assert.equal(stage.children.length, 2);
   assert.equal(stage.children[0].getAttribute('data-pet'), 'clawd');
   assert.equal(stage.children[1].getAttribute('data-pet'), 'cat');
-  assert.equal(stage.style.left, '740px');
+  assert.equal(stage.style.left, '768px');
   assert.equal(stage.style.top, '440px');
 
   stage.children[1].dispatchEvent({ type: 'click' });

@@ -24,6 +24,7 @@
   const AG_PET_ART_OY = 11;
   const AG_PET_STAGE_W = AG_PET_CANVAS_W * 2 + 4;
   const AG_PET_STAGE_H = AG_PET_CANVAS_H;
+  const AG_PET_STAGE_SHIFT_X = 28;
   const AG_PET_SLOT_W = AG_PET_CANVAS_W + 4;
   const AG_PET_STACK_STEP = 26;
   const AG_PET_STACK_TOL_X = 30;
@@ -219,7 +220,7 @@
     const margin = 8;
     const maxLeft = Math.max(margin, vw - sw - margin);
     const maxTop = Math.max(margin, vh - sh - margin);
-    const left = agPetClamp(Number(composerRect.right) - sw - 12, margin, maxLeft);
+    const left = agPetClamp(Number(composerRect.right) - sw - 12 + AG_PET_STAGE_SHIFT_X, margin, maxLeft);
     const top = agPetClamp(Number(composerRect.top) - sh + 6, margin, maxTop);
     return {
       visible: true,
