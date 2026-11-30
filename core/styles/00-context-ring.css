@@ -166,11 +166,19 @@
 }
 
 .ag-ctx-tt-detail {
-  color: var(--vscode-descriptionForeground, rgba(240, 240, 240, 0.72));
+  color: var(--vscode-descriptionForeground, var(--muted-foreground, rgba(0, 0, 0, 0.6)));
 }
 
 .ag-ctx-tt-model {
   margin-top: 2px;
-  color: var(--vscode-descriptionForeground, rgba(240, 240, 240, 0.58));
+  color: var(--vscode-descriptionForeground, var(--muted-foreground, rgba(0, 0, 0, 0.45)));
   font-size: 11px;
+}
+
+:is(html.dark body, body.dark, body.theme-dark, body[data-agy-theme].dark) .ag-ctx-tt-detail {
+  color: var(--vscode-descriptionForeground, rgba(240, 240, 240, 0.72));
+}
+
+:is(html.dark body, body.dark, body.theme-dark, body[data-agy-theme].dark) .ag-ctx-tt-model {
+  color: var(--vscode-descriptionForeground, rgba(240, 240, 240, 0.58));
 }
