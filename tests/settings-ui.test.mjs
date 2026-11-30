@@ -308,6 +308,10 @@ test('opening the tab renders Chinese settings and fetches daemon state', async 
   assert.match(pane.innerHTML, /中文界面/);
   assert.match(pane.innerHTML, /上下文用量圆环/);
   assert.match(pane.innerHTML, /像素宠物/);
+  assert.match(pane.innerHTML, /文件右键菜单/);
+  assert.match(pane.innerHTML, /任务进度卡/);
+  assert.doesNotMatch(pane.innerHTML, /侧栏样式/);
+  assert.doesNotMatch(pane.innerHTML, /模型列表图标/);
   assert.match(pane.innerHTML, /字体/);
   assert.match(pane.innerHTML, /PingFang SC/);
   assert.match(pane.innerHTML, /版本与更新/);

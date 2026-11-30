@@ -1,0 +1,120 @@
+#agy-task-card {
+  position: fixed;
+  z-index: 80;
+  width: 280px;
+  max-height: min(420px, calc(100vh - 120px));
+  overflow: auto;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  background: color-mix(in srgb, var(--popover, var(--background, #1c1c1c)) 92%, transparent);
+  color: var(--foreground, inherit);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+#agy-task-card header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 10px;
+  cursor: grab;
+  user-select: none;
+}
+
+#agy-task-card .agy-task-phase {
+  font-weight: 600;
+}
+
+#agy-task-card .agy-task-count {
+  margin-left: auto;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+
+#agy-task-card header button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#agy-task-card .agy-task-body {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 0 10px 8px;
+}
+
+#agy-task-card .agy-task-ring {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  transform: rotate(-90deg);
+}
+
+#agy-task-card .agy-task-ring circle {
+  fill: none;
+  stroke: color-mix(in srgb, currentColor 16%, transparent);
+  stroke-width: 3;
+}
+
+#agy-task-card .agy-task-ring circle + circle {
+  stroke: var(--accent, #7c6af7);
+  stroke-linecap: round;
+}
+
+#agy-task-card .agy-task-detail {
+  font-weight: 500;
+}
+
+#agy-task-card .agy-task-time {
+  margin-top: 2px;
+  opacity: 0.68;
+}
+
+#agy-task-card .agy-task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 10px 8px;
+}
+
+#agy-task-card .agy-task-list li {
+  position: relative;
+  padding: 3px 0 3px 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#agy-task-card .agy-task-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+}
+
+#agy-task-card .agy-task-list li[data-status="done"] {
+  opacity: 0.55;
+}
+
+#agy-task-card .agy-task-list li[data-status="done"]::before {
+  background: var(--accent, #7c6af7);
+  border-color: var(--accent, #7c6af7);
+}
+
+#agy-task-card .agy-task-list li[data-status="active"]::before {
+  background: color-mix(in srgb, var(--accent, #7c6af7) 55%, transparent);
+  border-color: var(--accent, #7c6af7);
+}
+
+#agy-task-card[data-phase="重试"] .agy-task-phase {
+  color: #d14343;
+}

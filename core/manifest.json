@@ -8,8 +8,8 @@
       "bytes": 3639
     },
     "daemon/cdp-bridge.mjs": {
-      "sha256": "89ea11d6f8e12da683894b29f6e580f29bb1784b8ecd2daffef99557f22a9a8e",
-      "bytes": 32202
+      "sha256": "7dba3587e5f82703b759bcc307be1c1a57d790892fe8a60f6eb352b071c4ed5d",
+      "bytes": 33929
     },
     "daemon/cdp-relaunch.mjs": {
       "sha256": "46a2c6ccac7ccf4cb228299028928c7f04e3b84c0b7be39423aebadc397647dc",
@@ -19,13 +19,17 @@
       "sha256": "156c500eff27fedcf3f633e541094d4c960e0cfcbb919c176ed51abe23753a59",
       "bytes": 9795
     },
+    "daemon/file-actions.mjs": {
+      "sha256": "5cf1c703c39fe4cde36c812ace80400d753726e96915fec00ed97b1b9bb79f12",
+      "bytes": 6443
+    },
     "daemon/fonts.mjs": {
       "sha256": "c95822a85bd89c0cae1bf6c5a36697a20982483bdc51a2675d60bfb356ff129a",
       "bytes": 6676
     },
     "daemon/paths.mjs": {
-      "sha256": "32edac42e150c8f667b2bd9d6bda1c1be6339f1cd58d5a8b7dd85f067b8cb517",
-      "bytes": 14110
+      "sha256": "f8ffbd71255e709b47be676057eb2cc1042986cc7b3b1e5c85b30c141373da44",
+      "bytes": 14922
     },
     "daemon/protobuf.mjs": {
       "sha256": "b2f993d1afb492b10f6fb3f7016bb392eaef0fe425b344c779c0b64fa444fbe6",
@@ -52,8 +56,8 @@
       "bytes": 12536
     },
     "installer/features.mjs": {
-      "sha256": "b701ae15ea1c62962945cd97dc76593734040824c39389846efb5681d45fac98",
-      "bytes": 821
+      "sha256": "ba2bd47358b0aeaa0ee47800eec53b2cefc6da5fb5382dfac863cb52cc5a9be2",
+      "bytes": 907
     },
     "installer/manifest.mjs": {
       "sha256": "1bd01b93b95375c72feeb582b688c1c82c2af6253c9d5bb2eeca9ada96fafc40",
@@ -63,9 +67,13 @@
       "sha256": "7f94893b90d0026ffa667acd7872c0c311c986bc14b0a55f1e9b06340e278cb5",
       "bytes": 8024
     },
+    "lib/ui-features.mjs": {
+      "sha256": "93804b58f5b283a8042a99796fed3a42ac5c52ae89b109d52ddb9ee8c9ccdc0a",
+      "bytes": 4287
+    },
     "runtime/00-head.js": {
-      "sha256": "2c6f48aad1fce44febbbb3366a13645563453ba40ab7fcac3bd233eea4aabd49",
-      "bytes": 12088
+      "sha256": "a5445fcda83d83c753c29cdf0e663c05a59c26ea0020e8ef7f333b55664ab6d2",
+      "bytes": 12225
     },
     "runtime/60-i18n-engine.js": {
       "sha256": "1cf82f8f5a11092e2fdf8e29f34feb72ce2a0292faf4099b1d8da03c68b12af8",
@@ -88,8 +96,8 @@
       "bytes": 2126
     },
     "runtime/75-settings-ui.js": {
-      "sha256": "585cf9c8e34af573668c522ccdde33c4935b7f51cf06626e0b3b1cec83ea070e",
-      "bytes": 46935
+      "sha256": "50389f81e96750215f4cab7123b9f0b022a70a60a05c29783dee3b34a0d201a1",
+      "bytes": 47669
     },
     "runtime/80-turn-navigator.js": {
       "sha256": "9476ae64e71c77eff1eb77bc14ce41790ddeb2b571ea2764b07d1ab29cff3edd",
@@ -99,9 +107,17 @@
       "sha256": "4db919be077b4ef9919cdcce133e93e0bc884e04031179cbd37c54f94044f871",
       "bytes": 66386
     },
+    "runtime/87-file-menu.js": {
+      "sha256": "aed92e8515dc6905308ea4298005ea54159c02b1911185045a14ce53319087af",
+      "bytes": 9681
+    },
+    "runtime/88-task-card.js": {
+      "sha256": "073990714e883794dd615c31d75a127ff3640ec0da764e63ce244a694c7d0fbe",
+      "bytes": 10186
+    },
     "runtime/90-tail.js": {
-      "sha256": "946cad26d9858c461350953e97119632b4129500995f6fe5c34c3119eb6d72ea",
-      "bytes": 2041
+      "sha256": "9a3a69cc6d86c15097d4afc88bc69d8c2152a0ccec4bebf17f86698c70fa0de6",
+      "bytes": 2375
     },
     "shared.mjs": {
       "sha256": "6db6d5a05480e85d4d75b7bc8461f7ca186f7330429bea47c6fb15399dccbfde",
@@ -131,9 +147,17 @@
       "sha256": "85d7ecbe06f79d23cc868f15b1cb708cbaf992cb8ce628b83cade23fa194e425",
       "bytes": 1817
     },
+    "styles/60-file-menu.css": {
+      "sha256": "81d7b7a332ba52448adf36d6e8e939c2fefd1e0f642c5495b9d621fc5ece3ab8",
+      "bytes": 1246
+    },
+    "styles/70-task-card.css": {
+      "sha256": "e2d55b37790e68ad4b3e32588657e5116c7eba427941e6611029f0530cdcb35d",
+      "bytes": 2474
+    },
     "THIRD_PARTY_NOTICES.md": {
-      "sha256": "3a5f1b6bbd5aac1a6d395cc825a8ab07cc5a66a82ab32d03521d42faab4c985e",
-      "bytes": 1840
+      "sha256": "5d035ae2bf1a659f8874c5935953400c1c566569877d21aedf1ca4a5d4990dc5",
+      "bytes": 2136
     }
   }
 }

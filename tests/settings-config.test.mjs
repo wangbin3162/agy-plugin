@@ -35,6 +35,16 @@ test('module toggles accept only known boolean keys', () => {
   });
 });
 
+test('file menu and task card toggles accept booleans', () => {
+  const next = sanitizeConfigPatch(base, {
+    modules: { fileMenu: false, taskProgress: true, sidebarPolish: true, modelList: true }
+  });
+  assert.equal(next.modules.fileMenu, false);
+  assert.equal(next.modules.taskProgress, true);
+  assert.equal(next.modules.sidebarPolish, undefined);
+  assert.equal(next.modules.modelList, undefined);
+});
+
 test('channel accepts only auto, stable and insiders', () => {
   assert.equal(sanitizeConfigPatch(base, { channel: 'insiders' }).channel, 'insiders');
   assert.equal(sanitizeConfigPatch(base, { channel: 'nightly' }).channel, 'auto');

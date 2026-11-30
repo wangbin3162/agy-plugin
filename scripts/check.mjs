@@ -7,6 +7,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { RUNTIME_FILES, STYLE_FILES } from '../core/installer/features.mjs';
+import { buildUiLibPrelude } from '../core/daemon/paths.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SKIP_DIRS = new Set(['node_modules', '.git', '_reference', 'backups', 'dist']);
@@ -52,7 +53,7 @@ const runtimeSource = RUNTIME_FILES.map((name) => {
 
 if (runtimeSource) {
   const res = spawnSync(process.execPath, ['--input-type=commonjs', '--check'], {
-    input: `const __AG_BOOT_PAYLOAD__ = {};\n${runtimeSource}`,
+    input: `${buildUiLibPrelude()}const __AG_BOOT_PAYLOAD__ = {};\n${runtimeSource}`,
     encoding: 'utf8'
   });
   if (res.status !== 0) {

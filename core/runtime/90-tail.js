@@ -32,6 +32,14 @@
       window.__AGY_PLUGIN_CTX__.onCleanup(agyEffortDispose);
       agyEffortStart();
     }
+    if (MODULES.fileMenu && typeof agyFileMenuStart === 'function') {
+      window.__AGY_PLUGIN_CTX__.onCleanup(agyFileMenuDispose);
+      agyFileMenuStart();
+    }
+    if (MODULES.taskProgress && typeof agyTaskCardStart === 'function') {
+      window.__AGY_PLUGIN_CTX__.onCleanup(agyTaskCardDispose);
+      agyTaskCardStart();
+    }
     if (MODULES.i18n && document.body && typeof scanBodyFn === 'function') {
       scanBodyFn(document.body);
       if (window.__ag_i18n_observer && typeof I18N_OBS_OPTS !== 'undefined') {

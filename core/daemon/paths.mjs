@@ -35,6 +35,8 @@ const EDITABLE_MODULE_KEYS = new Set([
   'navigator',
   'effortSlider',
   'pixelPets',
+  'fileMenu',
+  'taskProgress',
   'cdpAutoRelaunch'
 ]);
 const VALID_CHANNELS = new Set(['auto', 'stable', 'insiders']);
@@ -121,6 +123,14 @@ export function readJsonSafe(filePath, fallback = {}) {
 function readRequired(filePath) {
   if (!fs.existsSync(filePath)) throw new Error(`缺少注入文件: ${filePath}`);
   return fs.readFileSync(filePath, 'utf8');
+}
+
+export function buildUiLibPrelude() {
+  const raw = fs.readFileSync(path.join(CORE_DIR, 'lib', 'ui-features.mjs'), 'utf8');
+  const names = [...raw.matchAll(/^export function ([A-Za-z0-9_]+)/gm)].map((match) => match[1]);
+  if (names.length === 0) throw new Error('ui-features.mjs 没有可注入的函数');
+  const body = raw.replace(/^export function /gm, 'function ');
+  return `const __agyLib = (() => {\n${body}\nreturn Object.freeze({ ${names.join(', ')} });\n})();\n`;
 }
 
 function readTextSafe(filePath, fallback = '') {
@@ -219,6 +229,8 @@ export function createBundleController({ safeMode = false, cliChannel = null, cl
       navigator: true,
       effortSlider: true,
       pixelPets: true,
+      fileMenu: true,
+      taskProgress: true,
       cdpAutoRelaunch: true
     },
     contextLimit: 0,
@@ -266,6 +278,9 @@ export function createBundleController({ safeMode = false, cliChannel = null, cl
         rawModules.pixelPets !== false &&
         fs.existsSync(path.join(RUNTIME_DIR, '85-pixel-pets.js')) &&
         fs.existsSync(path.join(STYLES_DIR, '40-pixel-pets.css')),
+      fileMenu: rawModules.fileMenu !== false && fs.existsSync(path.join(RUNTIME_DIR, '87-file-menu.js')),
+      taskProgress:
+        rawModules.taskProgress !== false && fs.existsSync(path.join(RUNTIME_DIR, '88-task-card.js')),
       cdpAutoRelaunch: rawModules.cdpAutoRelaunch !== false
     };
     const manualContextLimit = Number(userCfg.contextLimit) > 0 ? Math.round(Number(userCfg.contextLimit)) : 0;
@@ -294,7 +309,7 @@ export function createBundleController({ safeMode = false, cliChannel = null, cl
       endpoints
     };
 
-    const runtimeTemplate = runtimePaths.map((filePath) => readRequired(filePath)).join('\n');
+    const runtimeTemplate = buildUiLibPrelude() + runtimePaths.map((filePath) => readRequired(filePath)).join('\n');
     const cssText = stylePaths.map((filePath) => readTextSafe(filePath, '')).join('\n\n');
     const baseDict = modules.i18n ? readJsonSafe(dictPath, {}) : {};
     const overrideDict = modules.i18n && !safeMode ? normalizeOverrideDict(readJsonSafe(path.join(USER_DIR, 'i18n.override.json'), {})) : {};

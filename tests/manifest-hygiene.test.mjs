@@ -51,6 +51,8 @@ test('default user config enables both migrated features', () => {
   assert.equal(cfg.modules.navigator, true);
   assert.equal(cfg.modules.effortSlider, true);
   assert.equal(cfg.modules.pixelPets, true);
+  assert.equal(cfg.modules.fileMenu, true);
+  assert.equal(cfg.modules.taskProgress, true);
   assert.equal(cfg.contextLimit, 0);
 });
 
@@ -64,6 +66,8 @@ test('install normalization keeps every module toggle', () => {
     navigator: false,
     effortSlider: false,
     pixelPets: false,
+    fileMenu: true,
+    taskProgress: true,
     cdpAutoRelaunch: true
   });
 });

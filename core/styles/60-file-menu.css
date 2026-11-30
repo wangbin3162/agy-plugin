@@ -1,0 +1,56 @@
+.agy-file-menu {
+  position: fixed;
+  z-index: 2147483003;
+  min-width: 168px;
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  background: var(--popover, var(--background, #1e1e1e));
+  color: var(--foreground, inherit);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+}
+
+.agy-file-menu-item {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.agy-file-menu-item:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.agy-file-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  z-index: 2147483003;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--foreground, inherit);
+  background: var(--popover, var(--background, #1e1e1e));
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.agy-file-toast[data-open="1"] {
+  opacity: 1;
+}
+
+.agy-file-toast[data-tone="error"] {
+  color: #d14343;
+}

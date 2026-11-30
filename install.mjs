@@ -74,6 +74,8 @@ export function normalizeUserConfig(raw = {}) {
     navigator: modules.navigator !== false,
     effortSlider: modules.effortSlider !== false,
     pixelPets: modules.pixelPets !== false,
+    fileMenu: modules.fileMenu !== false,
+    taskProgress: modules.taskProgress !== false,
     cdpAutoRelaunch: modules.cdpAutoRelaunch !== false
   };
   cfg.contextLimit = Number(cfg.contextLimit) > 0 ? Math.round(Number(cfg.contextLimit)) : 0;

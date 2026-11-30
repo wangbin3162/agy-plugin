@@ -1,6 +1,6 @@
 /**
  * CDP 发现、宿主页确认、脚本注入与单实例锁。
- * 注入中文界面脚本，并推送上下文用量；不挂额度、主题或补全 binding。
+ * 注入中文界面脚本，并推送上下文用量。文件定位只打开本机已存在的路径，不挂额度或主题。
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,6 +20,7 @@ import { ROOT_DIR } from './paths.mjs';
 import { createCdpRelaunchController } from './cdp-relaunch.mjs';
 import { scanUserInstalledFonts } from './fonts.mjs';
 import { checkForUpdates, applyPluginUpdate } from './updater.mjs';
+import { revealRequested, locateRequested } from './file-actions.mjs';
 
 export const SKIPPED_TARGET_BACKOFF_MS = Object.freeze([4000, 10000, 25000]);
 export const SKIPPED_TARGET_MAX_RETRIES = SKIPPED_TARGET_BACKOFF_MS.length;
@@ -493,6 +494,7 @@ export function createCdpManager({
           await send('Runtime.addBinding', { name: '__agyCheckUpdate' });
           await send('Runtime.addBinding', { name: '__agyApplyUpdate' });
           await send('Runtime.addBinding', { name: '__agyReload' });
+          await send('Runtime.addBinding', { name: '__agyFileAction' });
           const { isHost, timedOut } = await verifyHostTarget();
           if (!isHost) {
             skippedNonHostTargets.set(
@@ -618,6 +620,37 @@ export function createCdpManager({
                   result = { ok: false, applied: false, error: err?.message || String(err) };
                 }
                 await sendSettingsState(reqId, result);
+              })();
+              return;
+            }
+            if (msg.method === 'Runtime.bindingCalled' && msg.params?.name === '__agyFileAction') {
+              let req = {};
+              try {
+                req = msg.params.payload ? JSON.parse(String(msg.params.payload)) : {};
+              } catch {}
+              const reqId = String(req?.reqId || '');
+              void (async () => {
+                const action = req?.action === 'reveal' ? 'reveal' : req?.action === 'resolve' ? 'resolve' : '';
+                let result;
+                if (!action) {
+                  result = { ok: false, error: '不支持的操作' };
+                } else {
+                  try {
+                    const located = action === 'reveal' ? await revealRequested(req) : await locateRequested(req);
+                    result = { ok: true, path: located.path, directory: located.directory };
+                  } catch (err) {
+                    result = { ok: false, error: err?.message || '无法定位文件' };
+                  }
+                }
+                const payloadJson = JSON.stringify(result)
+                  .replace(/\u2028/g, '\\u2028')
+                  .replace(/\u2029/g, '\\u2029');
+                try {
+                  await send('Runtime.evaluate', {
+                    expression: `if (typeof window.__agy_on_file_action === 'function') { window.__agy_on_file_action(${JSON.stringify(reqId)}, ${payloadJson}); }`,
+                    returnByValue: false
+                  });
+                } catch {}
               })();
               return;
             }
