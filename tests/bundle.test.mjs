@@ -29,11 +29,9 @@ test('bundle controller assembles i18n dict, context CSS and runtime', () => {
   assert.match(cachedInjectScript, /ces-ag-effort-row/);
   assert.match(cachedInjectScript, /__agyEffortSliderDisableAutoBoot/);
   assert.match(cachedInjectScript, /__agy_pixel_pets_helpers/);
-  assert.match(cachedInjectScript, /const __agyLib/);
+  assert.match(cachedInjectScript, /window\.__agyLib/);
   assert.match(cachedInjectScript, /在访达中显示/);
-  assert.match(cachedInjectScript, /agyTaskCardStart/);
   assert.equal(activeConfig.modules.fileMenu, true);
-  assert.equal(activeConfig.modules.taskProgress, true);
   assert.match(cachedInjectScript, /版本与更新/);
   assert.match(cachedInjectScript, /scanAndTranslate/);
   assert.ok(cachedInjectScript.includes('.ag-context-ring'));
@@ -51,7 +49,6 @@ test('runtime order keeps head, i18n, ring and tail deterministic', () => {
     '80-turn-navigator.js',
     '85-pixel-pets.js',
     '87-file-menu.js',
-    '88-task-card.js',
     '90-tail.js'
   ]);
   assert.deepEqual([...STYLE_FILES], [
@@ -61,8 +58,7 @@ test('runtime order keeps head, i18n, ring and tail deterministic', () => {
     '20-turn-nav.css',
     '30-effort-slider.css',
     '40-pixel-pets.css',
-    '60-file-menu.css',
-    '70-task-card.css'
+    '60-file-menu.css'
   ]);
   assert.deepEqual([...BUNDLED_FEATURES], ['i18n', 'contextUsage', 'effortSlider', 'pixelPets']);
 });

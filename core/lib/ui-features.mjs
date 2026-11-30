@@ -1,6 +1,6 @@
 /**
  * 页面功能的纯函数。daemon 拼包时包进 __agyLib，测试直接导入。
- * 任务清单和产出物文件名的判断都在这里，不碰 DOM。
+ * 对话编号和产出物文件名的判断都在这里，不碰 DOM。
  */
 
 const PATH_KEYS = [
@@ -36,35 +36,6 @@ export function parseActiveCascadeId(pathname) {
 export function safeCascadeId(raw) {
   const id = String(raw || '').trim();
   return /^[A-Za-z0-9-]{8,80}$/.test(id) ? id : '';
-}
-
-export function parseChecklist(markdown) {
-  const lines = String(markdown || '').split('\n');
-  const matches = [];
-  for (let i = 0; i < lines.length; i++) {
-    const found = lines[i].match(/^(\s*)[-*+]\s+\[([ xX/\-])\]\s+(.+)/);
-    if (!found) continue;
-    const mark = found[2];
-    matches.push({
-      depth: found[1].length,
-      status: /x/i.test(mark) ? 'done' : /[/\-]/.test(mark) ? 'active' : 'pending',
-      title: found[3].replace(/\*\*|`/g, '').trim()
-    });
-  }
-  return matches
-    .filter((item, index) => !matches[index + 1] || matches[index + 1].depth <= item.depth)
-    .map(({ title, status }) => ({ title, status }))
-    .filter((item) => item.title);
-}
-
-export function classifyRetry(raw) {
-  const text = String(raw || '').replace(/\s+/g, ' ').trim();
-  if (!text) return '';
-  if (/429|rate limit|too many requests|quota|限流|配额/i.test(text)) return '限流或配额不足';
-  if (/timeout|timed out|超时/i.test(text)) return '请求超时';
-  if (/\b503\b|\b502\b|\b504\b|unavailable|overloaded|繁忙/i.test(text)) return '上游服务繁忙';
-  if (/unexpected eof|\beof\b|connection reset|网络连接中断/i.test(text)) return '网络连接中断';
-  return '';
 }
 
 export function looksLikeLocalPath(raw) {

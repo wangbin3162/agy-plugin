@@ -36,7 +36,6 @@ const EDITABLE_MODULE_KEYS = new Set([
   'effortSlider',
   'pixelPets',
   'fileMenu',
-  'taskProgress',
   'cdpAutoRelaunch'
 ]);
 const VALID_CHANNELS = new Set(['auto', 'stable', 'insiders']);
@@ -130,7 +129,7 @@ export function buildUiLibPrelude() {
   const names = [...raw.matchAll(/^export function ([A-Za-z0-9_]+)/gm)].map((match) => match[1]);
   if (names.length === 0) throw new Error('ui-features.mjs 没有可注入的函数');
   const body = raw.replace(/^export function /gm, 'function ');
-  return `const __agyLib = (() => {\n${body}\nreturn Object.freeze({ ${names.join(', ')} });\n})();\n`;
+  return `window.__agyLib = (() => {\n${body}\nreturn Object.freeze({ ${names.join(', ')} });\n})();\n`;
 }
 
 function readTextSafe(filePath, fallback = '') {
@@ -230,7 +229,6 @@ export function createBundleController({ safeMode = false, cliChannel = null, cl
       effortSlider: true,
       pixelPets: true,
       fileMenu: true,
-      taskProgress: true,
       cdpAutoRelaunch: true
     },
     contextLimit: 0,
@@ -279,8 +277,6 @@ export function createBundleController({ safeMode = false, cliChannel = null, cl
         fs.existsSync(path.join(RUNTIME_DIR, '85-pixel-pets.js')) &&
         fs.existsSync(path.join(STYLES_DIR, '40-pixel-pets.css')),
       fileMenu: rawModules.fileMenu !== false && fs.existsSync(path.join(RUNTIME_DIR, '87-file-menu.js')),
-      taskProgress:
-        rawModules.taskProgress !== false && fs.existsSync(path.join(RUNTIME_DIR, '88-task-card.js')),
       cdpAutoRelaunch: rawModules.cdpAutoRelaunch !== false
     };
     const manualContextLimit = Number(userCfg.contextLimit) > 0 ? Math.round(Number(userCfg.contextLimit)) : 0;

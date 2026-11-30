@@ -23,14 +23,13 @@
       effortSlider: true,
       pixelPets: true,
       fileMenu: true,
-      taskProgress: true,
       cdpAutoRelaunch: true
     },
     boot.modules || {}
   );
   const USER_FONTS = boot.fonts && typeof boot.fonts === 'object' ? boot.fonts : {};
   const DEFAULT_EXCLUDE_I18N =
-    'code, pre, kbd, samp, textarea, input, style, script, noscript, [contenteditable="true"], [data-markdown-root], [data-testid="user-message-content"], .agy-user-bubble, .monaco-editor, .monaco-diff-editor, .xterm, [class*="onyx-key"], .prose, .markdown, [class*="chat-message"], [class*="group/file-title"], [data-testid="conversation-row-sidebar"] a[href^="/c/"], [data-testid="conversation-row-sidebar"] span.truncate, [data-testid="conversation-row-history"] a[href^="/c/"], [data-testid="conversation-row-history"] span.truncate, [data-testid="conversation-navigator-turn"], .ag-context-ring, .agy-speed-badge, #ag-context-ring-tooltip, #agy-speed-tooltip, .agy-turn-nav, #agy-turn-nav-card, .agy-ctxov, .ces-ag-section, .ces-inline, .ces-root, .ces-set, .ces-update-toast, #agy-pixel-pets, #agy-settings-nav-wrap, #agy-settings-pane, .agy-file-menu, .agy-file-toast, #agy-task-card';
+    'code, pre, kbd, samp, textarea, input, style, script, noscript, [contenteditable="true"], [data-markdown-root], [data-testid="user-message-content"], .agy-user-bubble, .monaco-editor, .monaco-diff-editor, .xterm, [class*="onyx-key"], .prose, .markdown, [class*="chat-message"], [class*="group/file-title"], [data-testid="conversation-row-sidebar"] a[href^="/c/"], [data-testid="conversation-row-sidebar"] span.truncate, [data-testid="conversation-row-history"] a[href^="/c/"], [data-testid="conversation-row-history"] span.truncate, [data-testid="conversation-navigator-turn"], .ag-context-ring, .agy-speed-badge, #ag-context-ring-tooltip, #agy-speed-tooltip, .agy-turn-nav, #agy-turn-nav-card, .agy-ctxov, .ces-ag-section, .ces-inline, .ces-root, .ces-set, .ces-update-toast, #agy-pixel-pets, #agy-settings-nav-wrap, #agy-settings-pane, .agy-file-menu, .agy-file-toast';
   const SELECTORS = Object.assign(
     {
       inputBoxId: 'antigravity.agentSidePanelInputBox',

@@ -35,12 +35,12 @@ test('module toggles accept only known boolean keys', () => {
   });
 });
 
-test('file menu and task card toggles accept booleans', () => {
+test('file menu toggle accepts booleans', () => {
   const next = sanitizeConfigPatch(base, {
     modules: { fileMenu: false, taskProgress: true, sidebarPolish: true, modelList: true }
   });
   assert.equal(next.modules.fileMenu, false);
-  assert.equal(next.modules.taskProgress, true);
+  assert.equal(next.modules.taskProgress, undefined);
   assert.equal(next.modules.sidebarPolish, undefined);
   assert.equal(next.modules.modelList, undefined);
 });

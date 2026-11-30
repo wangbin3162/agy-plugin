@@ -15,7 +15,6 @@ export const RUNTIME_FILES = Object.freeze([
   '80-turn-navigator.js',
   '85-pixel-pets.js',
   '87-file-menu.js',
-  '88-task-card.js',
   '90-tail.js'
 ]);
 
@@ -26,8 +25,7 @@ export const STYLE_FILES = Object.freeze([
   '20-turn-nav.css',
   '30-effort-slider.css',
   '40-pixel-pets.css',
-  '60-file-menu.css',
-  '70-task-card.css'
+  '60-file-menu.css'
 ]);
 
 export const CORE_DATA_FILES = Object.freeze(['i18n.json']);

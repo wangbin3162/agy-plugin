@@ -1,7 +1,7 @@
 /* agy-plugin：输入框上方的两只像素宠物 */
 #agy-pixel-pets {
   position: fixed;
-  z-index: 9000;
+  z-index: 100;
   display: flex;
   align-items: flex-end;
   gap: 4px;

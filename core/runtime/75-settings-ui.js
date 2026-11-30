@@ -29,8 +29,6 @@
       modPetsDesc: '在输入框上方显示小钳和紫团两只像素宠物，点击宠物会跳一下。',
       modFileMenu: '文件右键菜单',
       modFileMenuDesc: '右键文件、图片或产出物时，可在访达中定位所在目录，或复制路径。',
-      modTaskCard: '任务进度卡',
-      modTaskCardDesc: '对话执行时显示可拖拽的任务卡，汇总清单、当前步骤和耗时。',
       modAuto: '自动重拉 CDP',
       modAutoDesc: '应用未带调试端口启动时，自动尝试重拉。',
       contextUnavailable: '当前 Node 无法读取会话库，上下文功能已停用。',
@@ -113,8 +111,6 @@
       modPetsDesc: 'Shows Clawd and Mochi above the composer; click a pet to make it hop.',
       modFileMenu: 'File context menu',
       modFileMenuDesc: 'Right-click a file, image, or artifact to reveal it in Finder or copy its path.',
-      modTaskCard: 'Task progress card',
-      modTaskCardDesc: 'Shows a draggable card with the checklist, current step, and elapsed time.',
       modAuto: 'Auto relaunch with CDP',
       modAutoDesc: 'Relaunch the app with a debugging port when it was started without one.',
       contextUnavailable: 'This Node build cannot read the conversation database; context features are disabled.',
@@ -819,7 +815,6 @@
         switchRow(s.modEffort, s.modEffortDesc, 'effortSlider') +
         switchRow(s.modPets, s.modPetsDesc, 'pixelPets') +
         switchRow(s.modFileMenu, s.modFileMenuDesc, 'fileMenu') +
-        switchRow(s.modTaskCard, s.modTaskCardDesc, 'taskProgress') +
         switchRow(s.modAuto, s.modAutoDesc, 'cdpAutoRelaunch') +
         '</div></section>' +
         '<section><div class="agy-s-section-head"><span class="agy-s-section-title">' +

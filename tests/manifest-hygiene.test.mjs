@@ -44,7 +44,7 @@ test('runtime and style directories contain exactly the declared files', () => {
   assert.deepEqual(styleFiles, [...STYLE_FILES].sort());
 });
 
-test('default user config enables both migrated features', () => {
+test('default user config enables the file menu module', () => {
   const cfg = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'user', 'config.json'), 'utf8'));
   assert.equal(cfg.modules.i18n, true);
   assert.equal(cfg.modules.contextUsage, true);
@@ -52,7 +52,6 @@ test('default user config enables both migrated features', () => {
   assert.equal(cfg.modules.effortSlider, true);
   assert.equal(cfg.modules.pixelPets, true);
   assert.equal(cfg.modules.fileMenu, true);
-  assert.equal(cfg.modules.taskProgress, true);
   assert.equal(cfg.contextLimit, 0);
 });
 
@@ -67,7 +66,6 @@ test('install normalization keeps every module toggle', () => {
     effortSlider: false,
     pixelPets: false,
     fileMenu: true,
-    taskProgress: true,
     cdpAutoRelaunch: true
   });
 });

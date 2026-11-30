@@ -3,10 +3,10 @@
 ## agy-claude-style（仅交互参考）
 
 - Source: <https://github.com/0DNANCY/agy-claude-style>
-- Scope: 文件右键定位、任务进度卡的交互方向
+- Scope: 文件右键定位的交互方向
 - License: MIT
 
-本仓库的 `87-file-menu.js`、`88-task-card.js` 与 `file-actions.mjs` 为独立实现，没有复制上游源码。
+本仓库的 `87-file-menu.js` 与 `file-actions.mjs` 为独立实现，没有复制上游源码。
 
 ## obsidian-prism（仅行为参考）
 
