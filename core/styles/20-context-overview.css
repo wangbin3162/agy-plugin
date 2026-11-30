@@ -68,7 +68,7 @@
 .agy-ctxov-used {
   min-width: 0;
   overflow: hidden;
-  color: var(--vscode-foreground, #d7d7d7);
+  color: var(--vscode-foreground, var(--foreground, #0a0a0c));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -79,7 +79,7 @@
 
 .agy-ctxov-meta {
   flex: 0 0 auto;
-  color: var(--vscode-descriptionForeground, rgba(204, 204, 204, 0.72));
+  color: var(--vscode-descriptionForeground, var(--muted-foreground, rgba(0, 0, 0, 0.55)));
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -197,20 +197,20 @@
 .agy-ctxov-name {
   min-width: 0;
   overflow: hidden;
-  color: var(--vscode-descriptionForeground, rgba(204, 204, 204, 0.86));
+  color: var(--vscode-descriptionForeground, var(--secondary-foreground, rgba(0, 0, 0, 0.72)));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .agy-ctxov-val,
 .agy-ctxov-pct {
-  color: var(--vscode-descriptionForeground, rgba(204, 204, 204, 0.78));
+  color: var(--vscode-descriptionForeground, var(--muted-foreground, rgba(0, 0, 0, 0.55)));
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .agy-ctxov-pct {
-  color: var(--vscode-foreground, #d7d7d7);
+  color: var(--vscode-foreground, var(--foreground, #0a0a0c));
   font-weight: 600;
   text-align: right;
 }
@@ -221,16 +221,28 @@
   gap: 5px;
   margin-top: 8px;
   padding-top: 7px;
-  border-top: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.18));
+  border-top: 1px solid var(--vscode-panel-border, var(--border, rgba(0, 0, 0, 0.1)));
 }
 
 .agy-ctxov-foot {
   margin-top: 8px;
   padding-top: 6px;
-  border-top: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.14));
-  color: var(--vscode-descriptionForeground, rgba(204, 204, 204, 0.58));
+  border-top: 1px solid var(--vscode-panel-border, var(--border, rgba(0, 0, 0, 0.08)));
+  color: var(--vscode-descriptionForeground, var(--muted-foreground, rgba(0, 0, 0, 0.5)));
   font-size: 10px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+:is(html.dark body, body.dark, body.theme-dark, body[data-agy-theme].dark) .agy-ctxov {
+  --agy-ctxov-free: rgba(255, 255, 255, 0.12);
+}
+
+:is(html.dark body, body.dark, body.theme-dark, body[data-agy-theme].dark) .agy-ctxov-badge {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+:is(html.dark body, body.dark, body.theme-dark, body[data-agy-theme].dark) .agy-ctxov-free {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
 }

@@ -118,15 +118,21 @@
   box-sizing: border-box;
   min-width: 128px;
   padding: 8px 10px;
-  border: 1px solid var(--vscode-editorHoverWidget-border, rgba(128, 128, 128, 0.35));
+  border: 1px solid var(--vscode-editorHoverWidget-border, var(--card-border, var(--border, rgba(0, 0, 0, 0.12))));
   border-radius: 7px;
-  background: var(--vscode-editorHoverWidget-background, #252526);
-  color: var(--vscode-editorHoverWidget-foreground, #f0f0f0);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  background: var(--vscode-editorHoverWidget-background, var(--card, var(--background, #ffffff)));
+  color: var(--vscode-editorHoverWidget-foreground, var(--foreground, #0a0a0c));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
   font-size: 12px;
   line-height: 1.45;
   pointer-events: none;
   transform: translate(-50%, -100%);
+}
+
+:is(html.dark body, body.dark, body.theme-dark, body[data-agy-theme].dark) :is(#ag-context-ring-tooltip, #agy-speed-tooltip) {
+  background: var(--vscode-editorHoverWidget-background, var(--card, #252526));
+  color: var(--vscode-editorHoverWidget-foreground, #f0f0f0);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
 }
 
 #ag-context-ring-tooltip[data-placement="bottom"] {
