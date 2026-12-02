@@ -18,6 +18,15 @@
   opacity: 1;
 }
 
+#agy-pixel-pets[data-occluded="1"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#agy-pixel-pets[data-occluded="1"] .agy-pixel-pet {
+  pointer-events: none !important;
+}
+
 #agy-pixel-pets[data-visible="0"] .agy-pixel-pet {
   pointer-events: none !important;
 }

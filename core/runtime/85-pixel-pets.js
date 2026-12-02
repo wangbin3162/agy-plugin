@@ -31,6 +31,7 @@
   const AG_PET_STACK_TOL_Y = 22;
   const AG_PET_TICK_MS = 100;
   const AG_PET_LAYOUT_MS = 650;
+  const AG_PET_OCCLUSION_MS = 200;
   const AG_PET_BLINK_MS = 130;
   const AG_PET_PET_HOLD_MS = 360;
   const AG_PET_DRAG_THRESHOLD = 5;
@@ -180,6 +181,7 @@
   let agPetStageEl = null;
   let agPetTickTimer = null;
   let agPetLayoutTimer = null;
+  let agPetOcclusionTimer = null;
   let agPetLayoutPending = null;
   let agPetTickPending = null;
   let agPetPets = [];
@@ -273,6 +275,76 @@
       return Boolean(rect && Number(rect.width) > 0 && Number(rect.height) > 0);
     } catch (e) {
       return false;
+    }
+  }
+
+  /**
+   * 宠物舞台与宿主浮层重叠时让位。
+   * 只针对对话框、浮层卡片这类需要抢占点击的元素；
+   * 输入框工具栏按钮本就在宠物下方，属于正常共存，不算遮挡。
+   */
+  const AG_PET_OVERLAY_SELECTOR = [
+    '[role="dialog"]',
+    '[role="alertdialog"]',
+    '[aria-modal="true"]',
+    '[data-radix-popper-content-wrapper]',
+    '[data-base-ui-portal]'
+  ].join(',');
+
+  function agPetHitsHostTarget(el) {
+    if (!el || el.nodeType !== 1) return false;
+    if (typeof el.closest !== 'function') return false;
+    try {
+      if (el.closest(`#${AG_PET_STAGE_ID}`)) return false;
+      if (el.classList && el.classList.contains('agy-pixel-pet')) return false;
+    } catch (e) {}
+    try {
+      return Boolean(el.closest(AG_PET_OVERLAY_SELECTOR));
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function agPetIsOccludedByHost() {
+    if (!agPetStageEl || typeof document.elementFromPoint !== 'function') return false;
+    let rect = null;
+    try {
+      rect = agPetStageEl.getBoundingClientRect();
+    } catch (e) {}
+    if (!rect || Number(rect.width) <= 0 || Number(rect.height) <= 0) return false;
+    const vw = Number(window.innerWidth) || 0;
+    const vh = Number(window.innerHeight) || 0;
+    const points = [
+      [rect.left + rect.width / 2, rect.top + rect.height / 2],
+      [rect.left + rect.width * 0.25, rect.top + rect.height * 0.6],
+      [rect.left + rect.width * 0.75, rect.top + rect.height * 0.6]
+    ];
+    for (let i = 0; i < points.length; i++) {
+      const x = points[i][0];
+      const y = points[i][1];
+      if (x < 0 || y < 0 || x > vw || y > vh) continue;
+      let hit = null;
+      try {
+        hit = document.elementFromPoint(x, y);
+      } catch (e) {}
+      if (agPetHitsHostTarget(hit)) return true;
+    }
+    return false;
+  }
+
+  function agPetApplyOcclusion() {
+    if (!agPetStageEl) return;
+    if (agPetStageEl.getAttribute('data-visible') !== '1') {
+      if (agPetStageEl.getAttribute('data-occluded') !== null) agPetStageEl.removeAttribute('data-occluded');
+      return;
+    }
+    const occluded = agPetIsOccludedByHost();
+    const next = occluded ? '1' : null;
+    const prev = agPetStageEl.getAttribute('data-occluded');
+    if (next) {
+      if (prev !== next) agPetStageEl.setAttribute('data-occluded', next);
+    } else if (prev !== null) {
+      agPetStageEl.removeAttribute('data-occluded');
     }
   }
 
@@ -1778,6 +1850,7 @@
     const wasVisible = agPetStageEl.getAttribute('data-visible') === '1';
     agPetStageEl.setAttribute('data-visible', '1');
     agPetStageEl.removeAttribute('aria-hidden');
+    agPetApplyOcclusion();
     if (!wasVisible) {
       agPetResetAll();
       agPetDrawAll();
@@ -1907,6 +1980,7 @@
     agPetTick();
     agPetTickTimer = setInterval(agPetTick, AG_PET_TICK_MS);
     agPetLayoutTimer = setInterval(agPetSyncLayout, AG_PET_LAYOUT_MS);
+    agPetOcclusionTimer = setInterval(agPetApplyOcclusion, AG_PET_OCCLUSION_MS);
     window.addEventListener('resize', agPetScheduleLayout, { passive: true });
     window.addEventListener('scroll', agPetScheduleLayout, { passive: true, capture: true });
     window.addEventListener('pointermove', agPetOnGlobalPointerMove, { passive: true });
@@ -1924,6 +1998,10 @@
     if (agPetLayoutTimer) {
       clearInterval(agPetLayoutTimer);
       agPetLayoutTimer = null;
+    }
+    if (agPetOcclusionTimer) {
+      clearInterval(agPetOcclusionTimer);
+      agPetOcclusionTimer = null;
     }
     if (agPetLayoutPending) {
       clearTimeout(agPetLayoutPending);
